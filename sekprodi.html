@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Sekretaris Prodi | Ilmu Politik UIN SGD Bandung</title>
+<link rel="icon" href="assets/logo-emblem.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>var LOGO_PRODI = 'assets/logo-prodi.png', LOGO_UIN = 'assets/logo-uin.png', LOGO_EMBLEM = 'assets/logo-emblem.png';</script>
+<script src="js/config.js?v=1"></script>
+<script src="js/jembatan.js?v=1"></script>
+<style>
+  :root {
+    --marun: #A51D36; --marun-tua: #8C1A2E; --hitam: #070606; --krem: #F3EDE3; --krem-2: #EBE7DF;
+    --kuning: #FFD84D; --lime: #C9F26B; --abu: #5d5651; --garis: #ded6c9; --putih: #fff;
+    --ok: #2f7d32; --ok-bg: #eef8dc; --tolak: #b3261e; --tolak-bg: #fbe9ec; --info-bg: #fff6d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Barlow, system-ui, sans-serif; background: var(--krem); color: var(--hitam); font-size: 15px; line-height: 1.45; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; margin: 0; letter-spacing: .3px; }
+  a { color: var(--marun); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--marun); color: var(--krem); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 0 var(--hitam); }
+  .bar { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+  .merek { display: flex; align-items: center; gap: 12px; }
+  .merek img { height: 36px; } .merek .pemisah { width: 2px; height: 30px; background: rgba(243,237,227,.35); }
+  .merek b { font-family: 'Barlow Condensed'; font-size: 20px; text-transform: uppercase; letter-spacing: .5px; }
+  .bar .kanan { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .btn { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; font-size: 15px;
+    border: 2px solid var(--hitam); border-radius: 8px; padding: 8px 14px; cursor: pointer; background: var(--putih); color: var(--hitam);
+    box-shadow: 3px 3px 0 var(--hitam); transition: transform .08s, box-shadow .08s; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--hitam); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--hitam); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: 3px 3px 0 var(--hitam); }
+  .btn-marun { background: var(--marun); color: var(--krem); } .btn-kuning { background: var(--kuning); } .btn-lime { background: var(--lime); }
+  .btn-hitam { background: var(--hitam); color: var(--krem); box-shadow: 3px 3px 0 var(--marun); }
+  .btn-kecil { padding: 4px 9px; font-size: 13px; box-shadow: 2px 2px 0 var(--hitam); }
+  .btn-garis { background: transparent; color: var(--krem); border-color: var(--krem); box-shadow: none; }
+
+  /* Login */
+  #masuk { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--marun); }
+  .kartu-masuk { background: var(--krem); border: 2px solid var(--hitam); border-radius: 16px; box-shadow: 8px 8px 0 var(--hitam); padding: 32px; width: min(420px, 100%); }
+  .kartu-masuk h1 { font-size: 30px; text-transform: uppercase; margin: 14px 0 4px; }
+  .logo-masuk { display: flex; gap: 12px; align-items: center; background: var(--marun); padding: 10px 14px; border-radius: 10px; border: 2px solid var(--hitam); }
+  .logo-masuk img { height: 36px; }
+  label { font-family: 'Barlow Condensed'; font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: .4px; display: block; margin-bottom: 4px; }
+  input, select, textarea { font: inherit; border: 2px solid var(--hitam); border-radius: 8px; padding: 8px 10px; background: var(--putih); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--kuning); outline-offset: 1px; }
+  .galat { color: var(--tolak); font-weight: 600; margin-top: 10px; min-height: 20px; }
+
+  /* Langkah */
+  .langkah { display: flex; gap: 0; margin: 22px 0 18px; border: 2px solid var(--hitam); border-radius: 12px; overflow: hidden; background: var(--putih); box-shadow: 4px 4px 0 var(--hitam); }
+  .langkah button { flex: 1; border: 0; border-right: 2px solid var(--hitam); background: transparent; padding: 12px 14px; cursor: pointer; text-align: left; font: inherit; display: flex; gap: 10px; align-items: center; }
+  .langkah button:last-child { border-right: 0; }
+  .langkah .angka { font-family: Anton, sans-serif; font-size: 22px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--hitam); display: grid; place-items: center; flex: none; background: var(--krem); }
+  .langkah b { font-family: 'Barlow Condensed'; text-transform: uppercase; font-size: 17px; display: block; line-height: 1.1; }
+  .langkah small { color: var(--abu); }
+  .langkah button.aktif { background: var(--kuning); } .langkah button.aktif .angka { background: var(--hitam); color: var(--kuning); }
+  .lencana { display: inline-block; min-width: 22px; padding: 0 7px; border-radius: 20px; background: var(--marun); color: var(--krem); font-size: 12px; font-weight: 700; text-align: center; margin-left: 4px; }
+
+  .ringkas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .angka-kartu { background: var(--putih); border: 2px solid var(--hitam); border-radius: 12px; padding: 12px 14px; }
+  .angka-kartu b { font-family: Anton; font-size: 28px; display: block; line-height: 1; }
+  .angka-kartu span { font-size: 13px; color: var(--abu); text-transform: uppercase; font-weight: 600; letter-spacing: .3px; }
+
+  .panel { background: var(--putih); border: 2px solid var(--hitam); border-radius: 14px; box-shadow: 5px 5px 0 var(--hitam); padding: 20px; margin-bottom: 26px; }
+  .panel h2 { font-size: 26px; text-transform: uppercase; }
+  .sub { color: var(--abu); margin: 2px 0 14px; }
+  .alat { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; position: sticky; top: 64px; background: var(--putih); z-index: 5; padding: 8px 0; border-bottom: 2px dashed var(--garis); }
+  .alat .isi { flex: 1; }
+  .petunjuk { background: var(--krem); border-left: 5px solid var(--marun); padding: 10px 14px; border-radius: 6px; font-size: 14px; }
+  textarea#tempel { min-height: 170px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-family: 'Barlow Condensed'; text-transform: uppercase; font-size: 13px; letter-spacing: .4px; background: var(--hitam); color: var(--krem); padding: 8px; position: sticky; top: 0; }
+  td { border-bottom: 1px solid var(--garis); padding: 8px; vertical-align: top; }
+  tr.lewat td { opacity: .5; } tr.pilih td { background: #fffbea; }
+  .skrol { max-height: 60vh; overflow: auto; border: 2px solid var(--hitam); border-radius: 10px; }
+
+  /* Kartu periksa */
+  .item { border: 2px solid var(--hitam); border-radius: 12px; padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 28px 1fr; gap: 10px; background: var(--putih); }
+  .item.pilih { background: #fffbea; box-shadow: 4px 4px 0 var(--kuning); }
+  .item.ubah { border-color: var(--marun); border-style: dashed; }
+  .item input[type=checkbox], td input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--marun); }
+  .item .kepala { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin-bottom: 8px; }
+  .item .kepala b { font-size: 16px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+  .tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 20px; border: 1.5px solid var(--hitam); text-transform: uppercase; white-space: nowrap; display: inline-block; }
+  .tag.belum { background: var(--krem); } .tag.ulang { background: var(--kuning); } .tag.sudah { background: var(--lime); }
+  .item textarea { min-height: 58px; resize: vertical; font-weight: 600; }
+  .saran { margin-top: 6px; background: var(--info-bg); border: 1.5px solid #e6c84a; border-radius: 8px; padding: 8px 10px; font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .saran .t { flex: 1; } .saran .t small { display: block; font-weight: 700; color: var(--abu); text-transform: uppercase; font-size: 11px; letter-spacing: .4px; }
+  .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .ket { font-size: 13px; color: var(--abu); margin-top: 6px; }
+  .peringatan { color: var(--tolak); font-weight: 700; }
+
+  .nomor-pratinjau { white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--abu); margin-top: 3px; }
+  td input.no { width: 90px; } td input.titi { width: 150px; }
+  .hasil-ok { color: var(--ok); font-weight: 700; } .hasil-gagal { color: var(--tolak); font-weight: 700; }
+  .kosong { text-align: center; padding: 36px; color: var(--abu); }
+
+  .notif { display: none; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding: 12px 16px; border: 2px solid var(--hitam); border-radius: 12px; background: var(--lime); box-shadow: 4px 4px 0 var(--hitam); font-weight: 600; }
+  .notif.tampil { display: flex; } .notif .isi { flex: 1; } .notif.kembali { background: #ffd9df; }
+  .notif.baru { animation: denyut 1s ease-in-out 3; }
+  @keyframes denyut { 50% { transform: scale(1.015); } }
+  .kunci-box { background: var(--krem); border: 1.5px dashed var(--abu); border-radius: 8px; padding: 8px 10px; margin-top: 10px; font-size: 14px; }
+  .kunci-box b { font-family: 'Barlow Condensed'; text-transform: uppercase; letter-spacing: .3px; }
+  .catatan-sek { background: var(--tolak-bg); border: 1.5px solid var(--marun); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
+  .tag.tunggu { background: #dbe9ff; } .tag.setuju { background: var(--lime); } .tag.kembali { background: #ffd9df; }
+  .subjudul { font-family: 'Barlow Condensed'; text-transform: uppercase; font-size: 20px; margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .modal { position: fixed; inset: 0; background: rgba(7,6,6,.6); display: none; z-index: 40; padding: 18px; }
+  .modal.tampil { display: grid; place-items: center; }
+  .modal-isi { background: var(--krem); border: 2px solid var(--hitam); border-radius: 14px; width: min(980px, 100%); height: min(94vh, 1100px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 6px 6px 0 var(--hitam); }
+  .modal-kepala { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--hitam); color: var(--krem); flex-wrap: wrap; }
+  .modal-kepala .jdl { margin-right: auto; min-width: 0; }
+  .modal-kepala .jdl b { font-family: 'Barlow Condensed'; text-transform: uppercase; font-size: 18px; display: block; }
+  .modal-kepala .jdl small { color: #cfc7ba; font-family: ui-monospace, Consolas, monospace; }
+  .modal-nav { display: flex; gap: 6px; align-items: center; color: var(--krem); font-size: 13px; }
+  .modal iframe { flex: 1; border: 0; background: #fff; width: 100%; }
+  .muat { position: fixed; inset: 0; background: rgba(7,6,6,.45); display: none; place-items: center; z-index: 50; }
+  .muat.tampil { display: grid; }
+  .muat div { background: var(--krem); border: 2px solid var(--hitam); border-radius: 12px; padding: 18px 24px; font-weight: 700; box-shadow: 5px 5px 0 var(--hitam); display: flex; gap: 12px; align-items: center; }
+  .putar { width: 22px; height: 22px; border: 3px solid var(--garis); border-top-color: var(--marun); border-radius: 50%; animation: p 0.8s linear infinite; }
+  @keyframes p { to { transform: rotate(360deg); } }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--hitam); color: var(--krem); padding: 10px 18px; border-radius: 10px; display: none; z-index: 60; max-width: 90vw; box-shadow: 4px 4px 0 var(--marun); }
+  .toast.tampil { display: block; }
+  .tersembunyi { display: none !important; }
+
+  @media (max-width: 860px) {
+    .langkah { flex-direction: column; } .langkah button { border-right: 0; border-bottom: 2px solid var(--hitam); }
+    .ringkas { grid-template-columns: 1fr 1fr; } .dua { grid-template-columns: 1fr; }
+    .merek b { display: none; } .alat { top: 64px; } #lnkSheet { display: none; } .merek img { height: 30px; }
+  }
+</style>
+<style>
+  .rek { background: #eef8dc; border: 1.5px solid var(--ok); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; }
+  .rek small { display: block; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: .4px; color: var(--ok); margin-bottom: 4px; }
+  .rek .baris { display: grid; grid-template-columns: 34px 1fr; gap: 2px 8px; }
+  .usulan { background: #dbe9ff; border: 1.5px solid #6d8fd0; border-radius: 8px; padding: 6px 10px; font-size: 13.5px; margin-top: 8px; }
+  .aksi { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: flex-end; }
+  .aksi .isi { flex: 1; min-width: 220px; }
+  .aksi input { padding: 7px 10px; }
+  .info-dosen { font-size: 12.5px; color: var(--abu); margin-top: 3px; min-height: 18px; }
+  .info-dosen b { color: var(--ok); }
+  .item.berubah { box-shadow: 4px 4px 0 #6d8fd0; }
+  .tab { display: flex; gap: 6px; margin: 22px 0 16px; flex-wrap: wrap; }
+  .tab button { font-family: 'Barlow Condensed'; font-weight: 700; text-transform: uppercase; font-size: 16px; border: 2px solid var(--hitam); background: var(--putih); padding: 8px 16px; border-radius: 10px; cursor: pointer; }
+  .tab button.aktif { background: var(--hitam); color: var(--kuning); }
+  .tag.tunggu { background: #dbe9ff; } .tag.setuju { background: var(--lime); } .tag.kembali { background: #ffd9df; }
+  .plot-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+  .rekap { position: sticky; top: 80px; background: var(--putih); border: 2px solid var(--hitam); border-radius: 14px; box-shadow: 5px 5px 0 var(--hitam); padding: 14px; max-height: calc(100vh - 100px); overflow: auto; }
+  .rekap h3 { font-size: 20px; text-transform: uppercase; }
+  .rekap table { font-size: 13px; } .rekap td, .rekap th { padding: 5px 6px; }
+  .rekap tr.nol td { background: #eef8dc; } .rekap tr.tinggi td { background: #fbe9ec; }
+  .rekap .rencana { color: #1f56b5; font-weight: 700; }
+  .kel { font-size: 11px; font-weight: 700; border: 1.5px solid var(--hitam); border-radius: 10px; padding: 0 6px; }
+  .kel.P1 { background: var(--kuning); } .kel.P2 { background: #dbe9ff; }
+  .dpa-kartu { margin-top: 10px; border: 2px solid var(--marun); border-radius: 10px; padding: 10px 12px; background: #fff7f8; font-size: 14px; }
+  .dpa-kartu .peran { display: inline-block; font-family: 'Barlow Condensed'; font-weight: 800; text-transform: uppercase; background: var(--marun); color: var(--krem); border-radius: 6px; padding: 1px 8px; margin-left: 6px; }
+  .slot-tetap { border: 2px dashed var(--abu); border-radius: 8px; padding: 9px 10px; background: var(--krem); font-weight: 700; }
+  .slot-tetap a { font-weight: 400; font-size: 12px; margin-left: 6px; cursor: pointer; }
+  .saran-list { margin-top: 6px; font-size: 12.5px; }
+  .saran-list div { padding: 2px 0; } .saran-list b { color: var(--ok); }
+  @media (max-width: 860px) { #namaSek { display: none; } }
+  @media (max-width: 1000px) { .plot-grid { grid-template-columns: 1fr; } .rekap { position: static; max-height: none; } }
+  .notif { display: none; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 16px; border: 2px solid var(--hitam); border-radius: 12px; background: #dbe9ff; box-shadow: 4px 4px 0 var(--hitam); font-weight: 600; }
+  .notif.tampil { display: flex; }
+</style>
+<style>
+  /* Tata letak penuh dan latar emblem Ilmu Politik */
+  .wrap { max-width: 1720px; padding-left: clamp(14px, 3.4vw, 64px); padding-right: clamp(14px, 3.4vw, 64px); }
+  /* Emblem bergerak halus: daun bergoyang pada pangkalnya, seluruh pohon mengambang pelan */
+  .lat-ip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .lat-ip svg { position: absolute; overflow: visible; stroke-width: 1.1; animation: apung-ip 16s ease-in-out infinite alternate; }
+  .lat-ip .daun { animation: goyang-ip 9s ease-in-out infinite; } .lat-ip .daun.kiri { animation-name: goyang-ip-kiri; }
+  @keyframes goyang-ip { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(5deg); } }
+  @keyframes goyang-ip-kiri { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes apung-ip { from { transform: translate(0, -10px); } to { transform: translate(0, 12px); } }
+  .lat-masuk svg { width: max(60vw, 860px); left: 33%; top: 50%; margin: calc(max(60vw, 860px) / -2) 0 0 calc(max(60vw, 860px) / -2); stroke: rgba(243,237,227,.24); fill: rgba(243,237,227,.035); }
+  .lat-pita svg { width: 620px; right: clamp(-110px, 1vw, 40px); top: 50%; margin-top: -310px; stroke: rgba(243,237,227,.3); fill: rgba(243,237,227,.04); stroke-width: 1.3; }
+  .lat-kerja { position: fixed; z-index: 0; } .lat-kerja svg { width: 900px; right: -230px; bottom: -330px; stroke: rgba(165,29,54,.2); fill: rgba(165,29,54,.025); }
+
+  #masuk { position: relative; overflow: hidden; grid-template-columns: minmax(0, 1fr) 460px; gap: clamp(32px, 6vw, 120px); padding: 32px clamp(20px, 8vw, 160px); background-image: radial-gradient(rgba(0,0,0,.16) 1px, transparent 1px); background-size: 6px 6px; }
+  .masuk-teks { position: relative; justify-self: start; color: var(--krem); } .masuk-teks h2 { font-family: Anton, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(38px, 4.8vw, 84px); line-height: 1.1; max-width: 10em; text-wrap: balance; }
+  .masuk-teks p { font-size: clamp(16px, 1.2vw, 20px); line-height: 1.6; max-width: 34em; margin: 20px 0 0; }
+  .kartu-masuk { position: relative; width: 100%; padding: 38px; } .kartu-masuk input { padding: 12px 14px; font-size: 16px; } .kartu-masuk > .btn, .langkah-masuk .btn { padding: 12px; }
+
+  .pita-kerja { position: relative; background: var(--marun); color: var(--krem); background-image: radial-gradient(rgba(0,0,0,.16) 1px, transparent 1px); background-size: 6px 6px; }
+  .pita-kerja .wrap { position: relative; padding-top: 24px; padding-bottom: 68px; }
+  .pita-kerja .notif, .pita-kerja .notif-sk { margin: 0 0 18px; padding: 8px 14px; color: var(--hitam); }
+  .pita-kerja .ringkas, .pita-kerja .stat4, .pita-kerja .profil { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0 !important; }
+  .pita-kerja .ringkas > div, .pita-kerja .stat4 > div, .pita-kerja .profil > div { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 4px 22px 4px 0; min-width: 0; }
+  .pita-kerja .ringkas > div + div, .pita-kerja .stat4 > div + div, .pita-kerja .profil > div + div { border-left: 2px solid rgba(243,237,227,.28); padding-left: 28px; }
+  .pita-kerja .ringkas b, .pita-kerja .stat4 b { color: var(--kuning); font-size: clamp(32px, 2.5vw, 44px); line-height: 1.1; font-weight: 400; }
+  .pita-kerja .ringkas span, .pita-kerja .stat4 small { display: block; margin-top: 4px; color: var(--krem); font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; }
+
+  main.wrap { position: relative; z-index: 1; padding-bottom: 36px; }
+  main .langkah, main .tab { margin: -44px 0 22px; }
+  .langkah button { padding: 14px 16px; min-height: 82px; } .langkah b { font-size: 18px; }
+  .tab { gap: 0; flex-wrap: nowrap; background: var(--putih); border: 2px solid var(--hitam); border-radius: 12px; overflow: hidden; box-shadow: 4px 4px 0 var(--hitam); }
+  .tab button { flex: 1; min-height: 62px; padding: 10px 16px; font-size: 18px; border: 0; border-right: 2px solid var(--hitam); border-radius: 0; background: transparent; } .tab button:last-child { border-right: 0; }
+  .tab button.aktif { background: var(--kuning); color: var(--hitam); }
+  .tab button:not(.aktif):hover, .langkah button:not(.aktif):hover { background: var(--krem); }
+  .tab button:focus-visible, .langkah button:focus-visible { outline: 3px solid var(--marun); outline-offset: -5px; }
+  main.wrap > .panel, #antrean > .panel { min-height: calc(100vh - 326px); margin-bottom: 0; padding: clamp(16px, 1.8vw, 32px); }
+  body:has(.notif.tampil) main.wrap > .panel, body:has(.notif-sk.tampil) main.wrap > .panel { min-height: calc(100vh - 392px); }
+  #antrean > .panel { display: grid; place-items: center; min-height: calc(100vh - 408px); }
+  .panel h2 { font-size: 30px; } .sub { max-width: 110ch; font-size: 16px; } .kosong { font-size: 16.5px; padding: 56px 20px; }
+  .skrol { max-height: 68vh; }
+  @media (min-width: 1500px) { .plot-grid { grid-template-columns: minmax(0, 1fr) 470px; gap: 26px; } .rekap { padding: 20px; } }
+  @media (max-width: 1000px) { #masuk { grid-template-columns: minmax(0, 440px); justify-content: center; align-content: center; gap: 28px; } .masuk-teks h2 { font-size: 36px; } .masuk-teks p { margin-top: 10px; font-size: 16px; } .lat-masuk svg { left: 50%; } }
+  @media (max-width: 860px) {
+    .pita-kerja .ringkas, .pita-kerja .stat4 { grid-template-columns: 1fr 1fr; row-gap: 16px; } .pita-kerja .ringkas > div + div, .pita-kerja .stat4 > div + div { padding-left: 18px; } .pita-kerja .ringkas > div:nth-child(3), .pita-kerja .stat4 > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .langkah button { min-height: 0; padding: 11px 14px; } .tab { flex-direction: column; } .tab button { min-height: 48px; text-align: left; border-right: 0; border-bottom: 2px solid var(--hitam); } .tab button:last-child { border-bottom: 0; }
+    main.wrap > .panel, #antrean > .panel, body:has(.notif.tampil) main.wrap > .panel, body:has(.notif-sk.tampil) main.wrap > .panel { min-height: 0; }
+    .lat-pita svg { width: 440px; margin-top: -220px; right: -170px; } .lat-kerja svg { width: 640px; }
+    .bar .merek b, #versi { display: none; } .bar { gap: 8px; } .bar .merek { gap: 8px; min-width: 0; } .bar .merek img { height: 26px; } .bar .kanan .btn { white-space: nowrap; }
+    .kunci-psk { grid-template-columns: minmax(0, 1fr); flex-wrap: wrap; } .kunci-psk > div, .kunci-psk .btn { min-width: 0; max-width: 100%; white-space: normal; } .judul-aktif, .panel b { overflow-wrap: anywhere; }
+  }
+  @media (max-width: 520px) { .kartu-masuk { padding: 26px 20px; } }
+  @media (prefers-reduced-motion: reduce) { .lat-ip svg, .lat-ip .daun { animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- Emblem Ilmu Politik dalam bentuk vektor; dipakai berulang lewat <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="pohonIP" pathLength="100" fill-rule="evenodd" d="M314.2 0A314.2 314.2 0 1 0 -314.2 0A314.2 314.2 0 1 0 314.2 0ZM-290.8 -92.3C-293.8 -80.5 -297.7 -68.5 -299.8 -56.9C-302.0 -45.2 -303.1 -34.2 -303.9 -22.3C-304.7 -10.4 -305.3 2.3 -304.7 14.5C-304.1 26.6 -301.8 38.6 -300.3 50.6C-288.2 49.7 -276.0 48.1 -263.8 47.9C-251.6 47.7 -239.5 47.9 -227.1 49.5C-214.7 51.0 -201.5 54.1 -189.4 57.4C-177.3 60.6 -166.3 65.9 -154.5 68.8C-142.7 71.8 -130.6 74.4 -118.5 75.2C-106.4 76.1 -93.5 76.6 -81.8 74.2C-70.1 71.8 -57.0 68.1 -48.2 60.8C-39.3 53.5 -33.3 41.3 -28.5 30.2C-23.8 19.2 -20.0 6.9 -19.6 -5.2C-19.1 -17.4 -21.0 -31.5 -25.8 -42.5C-30.7 -53.5 -40.0 -62.6 -48.6 -71.2C-57.2 -79.8 -66.8 -87.9 -77.2 -94.1C-87.5 -100.2 -99.3 -104.8 -110.9 -108.3C-122.6 -111.8 -134.6 -113.5 -147.0 -115.3C-159.4 -117.1 -172.9 -119.1 -185.4 -119.2C-197.9 -119.3 -209.9 -118.2 -221.9 -115.9C-233.8 -113.7 -245.6 -109.8 -257.1 -105.9C-268.6 -101.9 -279.6 -96.8 -290.8 -92.3ZM290.8 -92.3C293.8 -80.5 297.7 -68.5 299.8 -56.9C302.0 -45.2 303.1 -34.2 303.9 -22.3C304.7 -10.4 305.3 2.3 304.7 14.5C304.1 26.6 301.8 38.6 300.3 50.6C288.2 49.7 276.0 48.1 263.8 47.9C251.6 47.7 239.5 47.9 227.1 49.5C214.7 51.0 201.5 54.1 189.4 57.4C177.3 60.6 166.3 65.9 154.5 68.8C142.7 71.8 130.6 74.4 118.5 75.2C106.4 76.1 93.5 76.6 81.8 74.2C70.1 71.8 57.0 68.1 48.2 60.8C39.3 53.5 33.3 41.3 28.5 30.2C23.8 19.2 20.0 6.9 19.6 -5.2C19.1 -17.4 21.0 -31.5 25.8 -42.5C30.7 -53.5 40.0 -62.6 48.6 -71.2C57.2 -79.8 66.8 -87.9 77.2 -94.1C87.5 -100.2 99.3 -104.8 110.9 -108.3C122.6 -111.8 134.6 -113.5 147.0 -115.3C159.4 -117.1 172.9 -119.1 185.4 -119.2C197.9 -119.3 209.9 -118.2 221.9 -115.9C233.8 -113.7 245.6 -109.8 257.1 -105.9C268.6 -101.9 279.6 -96.8 290.8 -92.3ZM-15.5 -57.2C-14.4 -68.9 -12.9 -80.6 -12.2 -92.2C-11.5 -103.7 -11.5 -114.7 -11.2 -126.4C-10.9 -138.0 -10.8 -150.4 -10.6 -162.1C-10.4 -173.7 -10.4 -184.6 -10.2 -196.3C-10.0 -208.0 -9.9 -220.4 -9.7 -232.0C-9.6 -243.7 -9.4 -254.6 -9.3 -266.2C-9.2 -277.9 -9.2 -289.9 -9.2 -301.8C-22.3 -301.4 -35.5 -302.4 -48.6 -300.8C-61.7 -299.1 -75.0 -295.7 -87.7 -291.8C-100.4 -287.8 -112.4 -282.0 -124.8 -277.2C-124.8 -264.8 -125.9 -252.4 -124.9 -240.2C-123.8 -227.9 -121.4 -215.6 -118.5 -203.6C-115.7 -191.6 -112.1 -179.4 -108.0 -168.1C-103.9 -156.7 -100.6 -145.2 -93.9 -135.3C-87.3 -125.5 -77.1 -117.4 -68.0 -109.0C-59.0 -100.6 -48.6 -93.5 -39.8 -84.9C-31.1 -76.2 -23.6 -66.4 -15.5 -57.2ZM15.5 -57.2C14.4 -68.9 12.9 -80.6 12.2 -92.2C11.5 -103.7 11.5 -114.7 11.2 -126.4C10.9 -138.0 10.8 -150.4 10.6 -162.1C10.4 -173.7 10.4 -184.6 10.2 -196.3C10.0 -208.0 9.9 -220.4 9.7 -232.0C9.6 -243.7 9.4 -254.6 9.3 -266.2C9.2 -277.9 9.2 -289.9 9.2 -301.8C22.3 -301.4 35.5 -302.4 48.6 -300.8C61.7 -299.1 75.0 -295.7 87.7 -291.8C100.4 -287.8 112.4 -282.0 124.8 -277.2C124.8 -264.8 125.9 -252.4 124.9 -240.2C123.8 -227.9 121.4 -215.6 118.5 -203.6C115.7 -191.6 112.1 -179.4 108.0 -168.1C103.9 -156.7 100.6 -145.2 93.9 -135.3C87.3 -125.5 77.1 -117.4 68.0 -109.0C59.0 -100.6 48.6 -93.5 39.8 -84.9C31.1 -76.2 23.6 -66.4 15.5 -57.2ZM28.9 304.3C32.9 291.9 38.1 279.9 40.7 267.1C43.3 254.2 44.1 240.9 44.7 227.5C45.4 214.0 45.6 199.7 44.6 186.3C43.6 172.8 42.3 159.6 38.8 146.9C35.2 134.2 30.0 121.5 23.4 110.2C16.9 98.9 7.3 89.5 -0.7 79.2C-8.7 89.7 -18.0 99.3 -24.6 110.7C-31.1 122.1 -36.5 134.7 -39.8 147.4C-43.1 160.1 -43.6 173.7 -44.6 187.0C-45.6 200.2 -46.4 213.6 -45.9 226.8C-45.4 240.0 -44.2 253.5 -41.7 266.4C-39.2 279.4 -34.6 291.8 -31.0 304.6C-21.2 305.2 -11.7 306.5 -1.7 306.5C8.3 306.5 18.7 305.1 28.9 304.3ZM-108.9 -126.3C-113.0 -137.6 -117.4 -148.8 -121.3 -160.3C-125.2 -171.8 -129.2 -183.8 -132.4 -195.5C-135.5 -207.1 -138.4 -218.2 -140.4 -230.0C-142.3 -241.8 -142.9 -254.3 -144.2 -266.5C-154.4 -261.0 -165.2 -256.5 -174.8 -250.2C-184.4 -244.0 -193.1 -236.7 -201.8 -229.0C-210.5 -221.3 -219.2 -212.7 -227.1 -203.9C-235.0 -195.1 -242.5 -185.6 -249.2 -176.1C-256.0 -166.6 -262.1 -157.2 -267.5 -147.0C-272.8 -136.9 -276.8 -125.8 -281.4 -115.2C-270.4 -119.1 -259.7 -123.9 -248.4 -126.8C-237.0 -129.7 -224.9 -131.6 -213.4 -132.8C-201.8 -134.0 -190.7 -134.0 -179.0 -133.8C-167.4 -133.6 -155.2 -132.7 -143.5 -131.4C-131.8 -130.2 -120.4 -128.0 -108.9 -126.3ZM108.9 -126.3C113.0 -137.6 117.4 -148.8 121.3 -160.3C125.2 -171.8 129.2 -183.8 132.4 -195.5C135.5 -207.1 138.4 -218.2 140.4 -230.0C142.3 -241.8 142.9 -254.3 144.2 -266.5C154.4 -261.0 165.2 -256.5 174.8 -250.2C184.4 -244.0 193.1 -236.7 201.8 -229.0C210.5 -221.3 219.2 -212.7 227.1 -203.9C235.0 -195.1 242.5 -185.6 249.2 -176.1C256.0 -166.6 262.1 -157.2 267.5 -147.0C272.8 -136.9 276.8 -125.8 281.4 -115.2C270.4 -119.1 259.7 -123.9 248.4 -126.8C237.0 -129.7 224.9 -131.6 213.4 -132.8C201.8 -134.0 190.7 -134.0 179.0 -133.8C167.4 -133.6 155.2 -132.7 143.5 -131.4C131.8 -130.2 120.4 -128.0 108.9 -126.3ZM-140.3 271.4C-136.3 259.1 -130.1 247.4 -128.4 234.5C-126.7 221.7 -127.8 207.1 -130.1 194.3C-132.4 181.5 -138.3 170.1 -142.4 158.0C-148.9 166.3 -156.1 174.0 -161.9 182.8C-167.7 191.5 -173.0 200.8 -177.2 210.5C-181.3 220.2 -183.6 230.9 -186.8 241.1C-179.6 246.8 -173.0 253.2 -165.2 258.3C-157.5 263.3 -148.6 267.0 -140.3 271.4ZM140.3 271.4C136.3 259.1 130.1 247.4 128.4 234.5C126.7 221.7 127.8 207.1 130.1 194.3C132.4 181.5 138.3 170.1 142.4 158.0C148.9 166.3 156.1 174.0 161.9 182.8C167.7 191.5 173.0 200.8 177.2 210.5C181.3 220.2 183.6 230.9 186.8 241.1C179.6 246.8 173.0 253.2 165.2 258.3C157.5 263.3 148.6 267.0 140.3 271.4ZM-80.1 90.9C-91.8 91.1 -103.4 91.2 -115.1 91.4C-126.8 91.7 -138.5 91.6 -150.4 92.3C-162.2 93.0 -175.0 92.8 -186.4 95.5C-197.8 98.2 -208.6 103.3 -218.9 108.6C-229.3 114.0 -241.1 119.7 -248.5 127.6C-255.9 135.5 -258.5 146.5 -263.4 156.0C-251.9 150.2 -240.7 143.8 -228.7 138.7C-216.8 133.7 -204.5 129.3 -191.8 125.7C-179.2 122.0 -165.6 119.7 -152.7 116.9C-139.8 114.1 -126.6 113.0 -114.5 108.7C-102.4 104.4 -91.6 96.8 -80.1 90.9ZM80.1 90.9C91.8 91.1 103.4 91.2 115.1 91.4C126.8 91.7 138.5 91.6 150.4 92.3C162.2 93.0 175.0 92.8 186.4 95.5C197.8 98.2 208.6 103.3 218.9 108.6C229.3 114.0 241.1 119.7 248.5 127.6C255.9 135.5 258.5 146.5 263.4 156.0C251.9 150.2 240.7 143.8 228.7 138.7C216.8 133.7 204.5 129.3 191.8 125.7C179.2 122.0 165.6 119.7 152.7 116.9C139.8 114.1 126.6 113.0 114.5 108.7C102.4 104.4 91.6 96.8 80.1 90.9ZM-38.4 83.9C-48.5 90.9 -58.5 98.2 -68.7 104.8C-79.0 111.5 -89.7 116.9 -99.9 123.7C-110.0 130.4 -119.6 138.1 -129.4 145.4C-125.2 154.9 -119.8 164.1 -116.7 174.0C-113.6 184.0 -112.7 194.7 -110.8 205.0C-103.8 195.2 -97.0 185.3 -89.8 175.8C-82.6 166.3 -74.5 157.5 -67.7 147.8C-61.0 138.1 -54.1 128.3 -49.3 117.6C-44.4 107.0 -42.0 95.1 -38.4 83.9ZM38.4 83.9C48.5 90.9 58.5 98.2 68.7 104.8C79.0 111.5 89.7 116.9 99.9 123.7C110.0 130.4 119.6 138.1 129.4 145.4C125.2 154.9 119.8 164.1 116.7 174.0C113.6 184.0 112.7 194.7 110.8 205.0C103.8 195.2 97.0 185.3 89.8 175.8C82.6 166.3 74.5 157.5 67.7 147.8C61.0 138.1 54.1 128.3 49.3 117.6C44.4 107.0 42.0 95.1 38.4 83.9ZM-145.3 132.4C-155.5 134.2 -165.8 135.3 -175.9 137.9C-185.9 140.4 -195.7 144.4 -205.6 147.7C-207.7 158.2 -208.8 168.8 -211.8 179.1C-214.9 189.3 -219.9 199.1 -224.0 209.1C-217.2 215.4 -210.3 221.6 -203.4 227.9C-197.9 216.8 -192.8 205.5 -186.8 194.5C-180.8 183.5 -174.3 172.4 -167.3 162.0C-160.4 151.7 -152.7 142.3 -145.3 132.4ZM145.3 132.4C155.5 134.2 165.8 135.3 175.9 137.9C185.9 140.4 195.7 144.4 205.6 147.7C207.7 158.2 208.8 168.8 211.8 179.1C214.9 189.3 219.9 199.1 224.0 209.1C217.2 215.4 210.3 221.6 203.4 227.9C197.9 216.8 192.8 205.5 186.8 194.5C180.8 183.5 174.3 172.4 167.3 162.0C160.4 151.7 152.7 142.3 145.3 132.4ZM-62.3 170.8C-71.7 181.8 -82.8 191.6 -90.4 203.7C-98.0 215.7 -103.2 229.8 -108.0 242.9C-112.8 256.0 -115.4 269.1 -119.0 282.2C-111.4 276.1 -103.5 271.5 -96.2 263.7C-89.0 255.8 -81.0 245.0 -75.4 235.2C-69.7 225.3 -64.4 215.6 -62.3 204.9C-60.1 194.1 -62.3 182.2 -62.3 170.8ZM62.3 170.8C71.7 181.8 82.8 191.6 90.4 203.7C98.0 215.7 103.2 229.8 108.0 242.9C112.8 256.0 115.4 269.1 119.0 282.2C111.4 276.1 103.5 271.5 96.2 263.7C89.0 255.8 81.0 245.0 75.4 235.2C69.7 225.3 64.4 215.6 62.3 204.9C60.1 194.1 62.3 182.2 62.3 170.8ZM-183.9 76.5C-193.1 73.6 -202.0 69.8 -211.6 67.9C-221.2 66.0 -231.4 66.0 -241.3 65.0C-248.3 75.6 -256.2 86.2 -262.2 96.8C-268.2 107.5 -272.3 118.3 -277.3 129.0C-268.1 122.1 -259.6 114.8 -249.7 108.3C-239.8 101.8 -229.0 95.5 -218.0 90.2C-207.1 84.9 -195.3 81.1 -183.9 76.5ZM183.9 76.5C193.1 73.6 202.0 69.8 211.6 67.9C221.2 66.0 231.4 66.0 241.3 65.0C248.3 75.6 256.2 86.2 262.2 96.8C268.2 107.5 272.3 118.3 277.3 129.0C268.1 122.1 259.6 114.8 249.7 108.3C239.8 101.8 229.0 95.5 218.0 90.2C207.1 84.9 195.3 81.1 183.9 76.5ZM-50.8 300.6C-52.5 291.6 -54.0 282.7 -56.0 273.7C-57.9 264.7 -60.4 255.5 -62.6 246.4C-72.0 260.9 -81.4 275.5 -90.9 290.0C-77.5 293.5 -64.2 297.0 -50.8 300.6ZM50.8 300.6C52.5 291.6 54.0 282.7 56.0 273.7C57.9 264.7 60.4 255.5 62.6 246.4C72.0 260.9 81.4 275.5 90.9 290.0C77.5 293.5 64.2 297.0 50.8 300.6ZM-262.2 65.2C-273.1 66.7 -284.1 68.2 -295.0 69.7C-292.3 79.9 -289.7 90.0 -287.0 100.1C-278.7 88.5 -270.5 76.8 -262.2 65.2ZM262.2 65.2C273.1 66.7 284.1 68.2 295.0 69.7C292.3 79.9 289.7 90.0 287.0 100.1C278.7 88.5 270.5 76.8 262.2 65.2ZM-225.7 156.2C-233.9 161.7 -242.0 167.3 -250.2 172.8C-245.4 179.5 -240.7 186.2 -236.0 192.9C-232.6 180.7 -229.1 168.5 -225.7 156.2ZM225.7 156.2C233.9 161.7 242.0 167.3 250.2 172.8C245.4 179.5 240.7 186.2 236.0 192.9C232.6 180.7 229.1 168.5 225.7 156.2Z"/><path id="daun0" d="M-240.1 -72.6C-227.4 -77.2 -214.9 -82.4 -201.9 -86.5C-189.0 -90.6 -175.7 -96.0 -162.4 -97.2C-149.1 -98.5 -135.0 -96.9 -121.9 -93.8C-108.9 -90.7 -95.8 -84.8 -84.0 -78.4C-72.1 -72.1 -61.8 -63.1 -50.7 -55.4C-63.0 -49.9 -74.6 -42.8 -87.4 -38.8C-100.3 -34.7 -114.1 -31.9 -127.6 -31.1C-141.0 -30.4 -155.3 -30.7 -168.2 -34.3C-181.1 -37.8 -193.1 -45.8 -205.0 -52.2C-217.0 -58.6 -228.4 -65.8 -240.1 -72.6Z"/><path id="daun1" d="M240.1 -72.6C227.4 -77.2 214.9 -82.4 201.9 -86.5C189.0 -90.6 175.7 -96.0 162.4 -97.2C149.1 -98.5 135.0 -96.9 121.9 -93.8C108.9 -90.7 95.8 -84.8 84.0 -78.4C72.1 -72.1 61.8 -63.1 50.7 -55.4C63.0 -49.9 74.6 -42.8 87.4 -38.8C100.3 -34.7 114.1 -31.9 127.6 -31.1C141.0 -30.4 155.3 -30.7 168.2 -34.3C181.1 -37.8 193.1 -45.8 205.0 -52.2C217.0 -58.6 228.4 -65.8 240.1 -72.6Z"/><path id="daun2" d="M-33.1 -97.3C-41.9 -105.5 -51.7 -112.7 -59.5 -121.9C-67.4 -131.0 -74.9 -141.4 -80.1 -152.2C-85.3 -163.0 -89.3 -175.0 -90.9 -186.9C-92.5 -198.8 -90.8 -211.5 -89.6 -223.6C-88.4 -235.6 -85.8 -247.5 -83.8 -259.4C-75.7 -250.7 -67.0 -242.5 -59.3 -233.2C-51.5 -224.0 -42.8 -214.5 -37.3 -203.8C-31.7 -193.2 -27.8 -181.2 -25.9 -169.3C-24.0 -157.4 -24.7 -144.7 -25.9 -132.7C-27.1 -120.7 -30.7 -109.1 -33.1 -97.3Z"/><path id="daun3" d="M33.1 -97.3C41.9 -105.5 51.7 -112.7 59.5 -121.9C67.4 -131.0 74.9 -141.4 80.1 -152.2C85.3 -163.0 89.3 -175.0 90.9 -186.9C92.5 -198.8 90.8 -211.5 89.6 -223.6C88.4 -235.6 85.8 -247.5 83.8 -259.4C75.7 -250.7 67.0 -242.5 59.3 -233.2C51.5 -224.0 42.8 -214.5 37.3 -203.8C31.7 -193.2 27.8 -181.2 25.9 -169.3C24.0 -157.4 24.7 -144.7 25.9 -132.7C27.1 -120.7 30.7 -109.1 33.1 -97.3Z"/><path id="daun4" d="M-138.4 32.2C-130.6 20.1 -124.8 5.9 -115.0 -4.1C-105.2 -14.1 -92.5 -22.9 -79.5 -27.7C-66.6 -32.4 -51.3 -31.0 -37.1 -32.7C-44.7 -20.6 -49.9 -6.1 -59.7 3.8C-69.5 13.6 -82.9 21.6 -96.0 26.4C-109.1 31.1 -124.3 30.3 -138.4 32.2Z"/><path id="daun5" d="M138.4 32.2C130.6 20.1 124.8 5.9 115.0 -4.1C105.2 -14.1 92.5 -22.9 79.5 -27.7C66.6 -32.4 51.3 -31.0 37.1 -32.7C44.7 -20.6 49.9 -6.1 59.7 3.8C69.5 13.6 82.9 21.6 96.0 26.4C109.1 31.1 124.3 30.3 138.4 32.2Z"/><path id="daun6" d="M-218.7 21.3C-210.7 12.5 -204.1 2.0 -194.8 -4.9C-185.5 -11.8 -174.1 -17.7 -162.9 -19.9C-151.7 -22.1 -139.4 -18.7 -127.6 -18.1C-135.3 -9.2 -141.3 1.9 -150.6 8.5C-159.8 15.1 -171.8 19.5 -183.2 21.6C-194.5 23.7 -206.8 21.4 -218.7 21.3Z"/><path id="daun7" d="M218.7 21.3C210.7 12.5 204.1 2.0 194.8 -4.9C185.5 -11.8 174.1 -17.7 162.9 -19.9C151.7 -22.1 139.4 -18.7 127.6 -18.1C135.3 -9.2 141.3 1.9 150.6 8.5C159.8 15.1 171.8 19.5 183.2 21.6C194.5 23.7 206.8 21.4 218.7 21.3Z"/><path id="daun8" d="M-208.3 -195.1C-196.7 -193.5 -184.3 -194.2 -173.6 -190.2C-162.9 -186.3 -152.0 -179.6 -144.0 -171.6C-136.0 -163.5 -131.8 -151.6 -125.7 -141.7C-137.2 -143.1 -149.6 -141.9 -160.1 -145.9C-170.7 -149.9 -181.2 -157.4 -189.2 -165.5C-197.2 -173.7 -201.9 -185.2 -208.3 -195.1Z"/><path id="daun9" d="M208.3 -195.1C196.7 -193.5 184.3 -194.2 173.6 -190.2C162.9 -186.3 152.0 -179.6 144.0 -171.6C136.0 -163.5 131.8 -151.6 125.7 -141.7C137.2 -143.1 149.6 -141.9 160.1 -145.9C170.7 -149.9 181.2 -157.4 189.2 -165.5C197.2 -173.7 201.9 -185.2 208.3 -195.1Z"/><path id="daun10" d="M-25.7 -215.3C-33.1 -226.1 -45.1 -235.7 -48.0 -247.7C-50.8 -259.6 -44.6 -273.8 -42.9 -286.9C-35.4 -276.1 -23.4 -266.4 -20.5 -254.4C-17.7 -242.5 -24.0 -228.3 -25.7 -215.3Z"/><path id="daun11" d="M25.7 -215.3C33.1 -226.1 45.1 -235.7 48.0 -247.7C50.8 -259.6 44.6 -273.8 42.9 -286.9C35.4 -276.1 23.4 -266.4 20.5 -254.4C17.7 -242.5 24.0 -228.3 25.7 -215.3Z"/></defs></svg>
+
+<section id="masuk">
+  <div class="lat-ip lat-masuk" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div>
+  <div class="masuk-teks"><h2>Persetujuan Pembimbing Skripsi</h2><p>Tetapkan pembimbing sesuai senioritas, keahlian, dan beban dosen, lalu setujui agar admin dapat mencetak SK.</p></div>
+  <div class="kartu-masuk">
+    <div class="logo-masuk"><img id="lgU1" alt="UIN"><img id="lgP1" alt="Ilmu Politik"></div>
+    <h1>Sekretaris Prodi</h1>
+    <div class="sub">Verifikasi &amp; Persetujuan Pembimbing Skripsi · Prodi Ilmu Politik</div>
+    <label for="sandi">Kata Sandi</label>
+    <input id="sandi" type="password" autocomplete="current-password">
+    <div class="galat" id="galatMasuk"></div>
+    <button class="btn btn-marun" style="width:100%;justify-content:center;margin-top:6px" onclick="masuk()">Masuk</button>
+  </div>
+</section>
+
+<div id="aplikasi" class="tersembunyi">
+<header>
+  <div class="wrap bar">
+    <div class="merek"><img id="lgU2" alt="UIN"><span class="pemisah"></span><img id="lgP2" alt="Ilmu Politik"><b>Sekretaris Prodi · Persetujuan Pembimbing</b><span id="namaSek" style="font-size:13px;opacity:.85;margin-left:6px"></span></div>
+    <div class="kanan">
+      <button class="btn btn-garis btn-kecil" onclick="muatUlang()">↻ Muat ulang</button>
+      <button class="btn btn-kuning btn-kecil" onclick="keluar()">Keluar</button>
+    </div>
+  </div>
+</header>
+<div class="lat-ip lat-kerja" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div>
+<div class="pita-kerja"><div class="lat-ip lat-pita" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div><div class="wrap">
+  <div class="notif" id="notif"><span style="font-size:22px">🔔</span><span id="notifTeks" style="flex:1"></span></div>
+  <div class="ringkas" style="margin-top:22px">
+    <div class="angka-kartu"><b id="sTunggu">0</b><span>Menunggu verifikasi</span></div>
+    <div class="angka-kartu"><b id="sSetuju">0</b><span>Disetujui, belum dicetak</span></div>
+    <div class="angka-kartu"><b id="sKembali">0</b><span>Dikembalikan ke admin</span></div>
+    <div class="angka-kartu"><b id="sCetak">0</b><span>SK sudah dicetak</span></div>
+  </div>
+</div></div>
+<main class="wrap">
+  <div class="tab" id="tab">
+    <button data-t="v" class="aktif">Plotting <span class="lencana" id="nTunggu">0</span></button>
+    <button data-t="r">Riwayat Keputusan</button>
+    <button data-t="p">Perbaikan SK <span class="lencana" id="nPsk">0</span></button>
+    <button data-t="b">Beban &amp; Keahlian Dosen</button>
+  </div>
+
+  <section class="panel" id="tabv">
+    <h2>Plotting Pembimbing Skripsi</h2>
+    <div class="sub">DPA mahasiswa otomatis ditempatkan sebagai <b>Pembimbing I</b> (bila termasuk dosen senior) atau <b>Pembimbing II</b>; Anda tinggal memilih pembimbing yang tersisa. Saran sistem: dosen yang <b>belum/sedikit membimbing bulan ini</b>, lalu yang <b>keahliannya cocok</b> dengan judul. Pembimbing I selalu yang golongan/jabatannya lebih tinggi (sama: TMT CPNS paling lama).</div>
+    <div class="alat">
+      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="pilihSemua" style="width:18px;height:18px"> Pilih semua</label>
+      <span class="isi"></span>
+      <button class="btn btn-lime" onclick="setujuiTerpilih()">✓ Setujui terpilih</button>
+    </div>
+    <div class="plot-grid">
+      <div id="daftar"></div>
+      <aside class="rekap" id="rekap"></aside>
+    </div>
+  </section>
+
+  <section class="panel tersembunyi" id="tabr">
+    <h2>Riwayat Keputusan</h2>
+    <div class="alat"><input id="cari" placeholder="Cari NIM, nama, judul, atau pembimbing…" style="max-width:420px"></div>
+    <div id="riwayat"></div>
+  </section>
+
+  <section class="panel tersembunyi" id="tabp">
+    <h2>Perbaikan SK Pembimbing Skripsi</h2>
+    <div class="sub">Ajuan dari akun mahasiswa untuk SK yang sudah terbit, setelah aksesnya dibuka Admin Prodi. Perbaikan hanya untuk <b>penggantian salah satu dosen pembimbing</b> (judul tetap). Pilih dosen pengganti — sistem memberi rekomendasi dengan aturan senioritas, pemerataan bulan berjalan, dan keahlian. Setelah disetujui, ajuan diteruskan ke Admin SK untuk dicetak.</div>
+    <div id="pskAntri"></div>
+    <div class="subjudul" style="margin-top:20px">Riwayat keputusan perbaikan SK</div>
+    <div id="pskRiwayat"></div>
+  </section>
+
+  <section class="panel tersembunyi" id="tabb">
+    <h2>Senioritas, Keahlian &amp; Beban Dosen</h2>
+    <div class="sub">Urutan senioritas: golongan → jabatan fungsional → TMT CPNS paling lama (sesuai Daftar Urut Kepangkatan prodi). Beban 12 bulan dihitung mulai TANGGAL_MULAI_HITUNG.</div>
+    <div id="beban"></div>
+  </section>
+</main>
+</div>
+
+<div class="muat" id="muat"><div><span class="putar"></span><span id="muatTeks">Memuat…</span></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var TOKEN = '', DATA = null, PILIH = {}, PIL = {}, TAB = 'v', JML = null;
+  try { TOKEN = sessionStorage.getItem('ipol_sekTok') || ''; } catch (e) {}
+  ['lgU1', 'lgU2'].forEach(function (i) { $(i).src = LOGO_UIN; });
+  ['lgP1', 'lgP2'].forEach(function (i) { $(i).src = LOGO_PRODI; });
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function muat(t) { $('muatTeks').textContent = t || 'Memuat…'; $('muat').classList.add('tampil'); }
+  function selesai() { $('muat').classList.remove('tampil'); }
+  var tt; function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('tampil'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('tampil'); }, 5000); }
+  function tglIndo(iso) { if (!iso) return '-'; var p = iso.split('-'); return +p[2] + ' ' + ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][+p[1] - 1] + ' ' + p[0]; }
+  function api(fn, args, ok, teks) {
+    muat(teks);
+    var r = google.script.run.withSuccessHandler(function (x) { selesai(); ok(x); }).withFailureHandler(function (e) {
+      selesai(); var m = (e && e.message) || String(e);
+      if (m.indexOf('SESI_HABIS') >= 0) { keluarLokal(); $('galatMasuk').textContent = 'Sesi berakhir. Silakan masuk lagi.'; return; }
+      toast('Gagal: ' + m);
+    });
+    r[fn].apply(r, [TOKEN].concat(args || []));
+  }
+  $('sandi').addEventListener('keydown', function (e) { if (e.key === 'Enter') masuk(); });
+  function masuk() {
+    $('galatMasuk').textContent = ''; muat('Memeriksa…');
+    google.script.run.withSuccessHandler(function (r) { selesai(); TOKEN = r.token; try { sessionStorage.setItem('ipol_sekTok', TOKEN); } catch (e) {} $('sandi').value = ''; mulai(); })
+      .withFailureHandler(function (e) { selesai(); $('galatMasuk').textContent = e.message || String(e); }).apiSekMasuk($('sandi').value);
+  }
+  function keluarLokal() { TOKEN = ''; try { sessionStorage.removeItem('ipol_sekTok'); } catch (e) {} $('aplikasi').classList.add('tersembunyi'); $('masuk').classList.remove('tersembunyi'); }
+  function keluar() { google.script.run.apiSekKeluar(TOKEN); keluarLokal(); }
+  function mulai() { api('apiSekData', [], function (d) { $('masuk').classList.add('tersembunyi'); $('aplikasi').classList.remove('tersembunyi'); terima(d); muatPsk(true); }, 'Memuat data…'); }
+  function muatUlang() { api('apiSekData', [], function (d) { terima(d); muatPsk(true); }, 'Memuat ulang…'); }
+  if (TOKEN) mulai();
+
+  document.querySelectorAll('#tab button').forEach(function (b) { b.onclick = function () { bukaTab(b.dataset.t); }; });
+  function bukaTab(t) {
+    TAB = t;
+    document.querySelectorAll('#tab button').forEach(function (b) { b.classList.toggle('aktif', b.dataset.t === t); });
+    ['v', 'r', 'p', 'b'].forEach(function (x) { $('tab' + x).classList.toggle('tersembunyi', x !== t); });
+    gambar();
+  }
+
+  function dosenNama(n) { return DATA.dosen.filter(function (d) { return d.nama === n; })[0]; }
+  function terima(d) {
+    DATA = d;
+    var ada = {}; d.antri.forEach(function (r) { ada[r.baris] = 1; });
+    Object.keys(PILIH).forEach(function (k) { if (!ada[k]) delete PILIH[k]; });
+    Object.keys(PIL).forEach(function (k) { if (!ada[k]) delete PIL[k]; });
+    var belumCetak = function (r) { return r.status !== 'Sudah dicetak' && r.status !== 'Perlu cetak ulang'; };
+    $('namaSek').textContent = d.sekprodi ? '· ' + d.sekprodi + (d.sekprodiNip ? ' · NIP ' + d.sekprodiNip : '') : '';
+    $('sTunggu').textContent = d.antri.length; $('nTunggu').textContent = d.antri.length;
+    $('sSetuju').textContent = d.riwayat.filter(function (r) { return r.verif === 'Disetujui Sekprodi' && belumCetak(r); }).length;
+    $('sKembali').textContent = d.riwayat.filter(function (r) { return r.verif === 'Dikembalikan'; }).length;
+    $('sCetak').textContent = d.riwayat.filter(function (r) { return !belumCetak(r); }).length;
+    if (JML !== null && d.antri.length > JML) toast('🔔 Ada ' + (d.antri.length - JML) + ' pengajuan baru dari admin.');
+    JML = d.antri.length;
+    $('notif').classList.toggle('tampil', d.antri.length > 0);
+    $('notifTeks').textContent = d.antri.length + ' mahasiswa menunggu plotting pembimbing skripsi.';
+    if (d.pesan) toast(d.pesan);
+    gambar();
+  }
+  function gambar() { if (!DATA) return; if (TAB === 'v') gambarAntri(); if (TAB === 'r') gambarRiwayat(); if (TAB === 'b') gambarBeban(); }
+
+  // ---------- Plotting ----------
+  function dosenNip(n) { return DATA.dosen.filter(function (d) { return d.nama === n; })[0]; }
+  function pendek(n) { return String(n || '').split(',')[0]; }
+  /** Rencana pilihan yang belum disimpan (untuk rekap realtime & saran berurutan). */
+  function rencana(kecuali) {
+    var h = {};
+    DATA.antri.forEach(function (r) {
+      if (r.baris === kecuali || !PIL[r.baris]) return;
+      ['p1', 'p2'].forEach(function (k) { var d = dosenNama(PIL[r.baris][k]); if (d) h[d.nip] = (h[d.nip] || 0) + 1; });
+    });
+    return h;
+  }
+  function urutCalon(calon, peran, ren) {
+    return calon.slice().sort(function (a, b) {
+      var ka = a.kelompok === peran ? 0 : 1, kb = b.kelompok === peran ? 0 : 1;
+      return (ka - kb) || ((a.bulanIni + (ren[a.nip] || 0)) - (b.bulanIni + (ren[b.nip] || 0))) || (b.skor - a.skor) || (a.beban - b.beban) || ((a.urut || 99) - (b.urut || 99));
+    });
+  }
+  /** Pilihan awal: DPA pada perannya + calon terbaik dengan memperhitungkan pilihan mahasiswa sebelumnya (pemerataan). */
+  function pilihan(r) {
+    if (PIL[r.baris]) return PIL[r.baris];
+    var p = r.plot, namaDpa = p.dpa ? p.dpa.nama : '';
+    // tahap 1: DPA langsung menempati perannya (slot lain diisi pada tahap 2 agar pemerataan memperhitungkan semua DPA)
+    var o = { p1: p.peranDpa === 'P1' ? namaDpa : '', p2: p.peranDpa === 'P2' ? namaDpa : '', catatan: '', manual: false, isi: false };
+    PIL[r.baris] = o; return o;
+  }
+  function isiSisa(r) {
+    var o = pilihan(r); if (o.isi) return o;
+    var p = r.plot, ren = rencana(r.baris);
+    if (p.peranDpa === 'P1') { var c2 = urutCalon(p.calon, 'P2', ren)[0]; o.p2 = c2 ? c2.nama : ''; }
+    else if (p.peranDpa === 'P2') { var c1 = urutCalon(p.calon, 'P1', ren)[0]; o.p1 = c1 ? c1.nama : ''; }
+    else { var a = urutCalon(p.calonP1, 'P1', ren)[0], b = urutCalon(p.calonP2.filter(function (x) { return !a || x.nip !== a.nip; }), 'P2', ren)[0]; o.p1 = a ? a.nama : ''; o.p2 = b ? b.nama : ''; }
+    o.isi = true; o.saran1 = o.p1; o.saran2 = o.p2;
+    return o;
+  }
+  function opsiSlot(r, peran, pilih) {
+    var p = r.plot, ren = rencana(r.baris);
+    var calon = p.slot === 'P1P2' ? (peran === 1 ? p.calonP1 : p.calonP2) : p.calon;
+    calon = urutCalon(calon, peran === 1 ? 'P1' : 'P2', ren);
+    var nipCalon = {}; calon.forEach(function (c) { nipCalon[c.nip] = 1; });
+    var h = '<option value="">— pilih —</option><optgroup label="Saran sistem (urut prioritas)">';
+    calon.forEach(function (c, i) {
+      var n = c.bulanIni + (ren[c.nip] || 0);
+      h += '<option value="' + esc(c.nama) + '"' + (c.nama === pilih ? ' selected' : '') + '>' + (i < 3 ? '★ ' : '') + esc(pendek(c.nama)) + ' — ' + esc(c.gol || '-') + ', bln ini ' + n + (c.skor ? ', cocok ' + c.skor : '') + '</option>';
+    });
+    h += '</optgroup><optgroup label="Dosen lain (di luar aturan)">';
+    DATA.dosen.forEach(function (d) {
+      if (nipCalon[d.nip] || (peran === 1 && !d.p1) || (peran === 2 && !d.p2)) return;
+      h += '<option value="' + esc(d.nama) + '"' + (d.nama === pilih ? ' selected' : '') + '>' + esc(pendek(d.nama)) + ' — ' + esc(d.gol || '-') + '</option>';
+    });
+    return h + '</optgroup>';
+  }
+  function infoCalon(r, nama) {
+    var c = (r.plot.calon.concat(r.plot.calonP1 || [], r.plot.calonP2 || [])).filter(function (x) { return x.nama === nama; })[0];
+    var d = dosenNama(nama); if (!d) return '';
+    var t = [d.gol, d.jabatan].filter(Boolean).join(' · ') + ' · urutan senioritas ' + (d.urut || '-');
+    if (c) t += ' · ' + c.alasan;
+    return esc(t);
+  }
+  function peringatan(p) {
+    var a = dosenNama(p.p1), b = dosenNama(p.p2), w = [];
+    if (!p.p1 || !p.p2) w.push('Pembimbing belum lengkap.');
+    if (p.p1 && p.p1 === p.p2) w.push('Pembimbing I dan II tidak boleh sama.');
+    if (a && b && (a.urut || 99) > (b.urut || 99)) w.push('Pembimbing I (' + pendek(a.nama) + ', urutan ' + a.urut + ') lebih yunior dari Pembimbing II (' + pendek(b.nama) + ', urutan ' + b.urut + ').');
+    return w;
+  }
+  function slotHtml(r, peran, p) {
+    var nama = peran === 1 ? p.p1 : p.p2, dp = r.plot.dpa, tetap = dp && !p.manual && ((peran === 1 && r.plot.peranDpa === 'P1') || (peran === 2 && r.plot.peranDpa === 'P2'));
+    var lbl = '<label>Pembimbing ' + (peran === 1 ? 'I' : 'II') + (tetap ? ' · DPA' : ' · pilih') + '</label>';
+    if (tetap) return '<div>' + lbl + '<div class="slot-tetap">🔒 ' + esc(nama) + '<a onclick="ubahManual(' + r.baris + ')">ubah manual</a></div><div class="info-dosen">' + infoCalon(r, nama) + '</div></div>';
+    return '<div>' + lbl + '<select class="s' + peran + '" data-b="' + r.baris + '">' + opsiSlot(r, peran, nama) + '</select><div class="info-dosen">' + infoCalon(r, nama) + '</div></div>';
+  }
+  function ubahManual(b) {
+    if (!confirm('Ubah pembimbing di luar aturan DPA? Pilihan ini akan tercatat berbeda dari rekomendasi sistem.')) return;
+    var r = DATA.antri.filter(function (x) { return x.baris === b; })[0]; pilihan(r).manual = true; gambarAntri();
+  }
+  function gambarAntri() {
+    var rows = DATA.antri;
+    if (!rows.length) { $('daftar').innerHTML = '<div class="kosong">Tidak ada pengajuan yang menunggu plotting. 🎉</div>'; $('pilihSemua').checked = false; gambarRekap(); return; }
+    rows.forEach(pilihan); rows.forEach(isiSisa);
+    var h = '';
+    rows.forEach(function (r) {
+      var p = pilihan(r), pl = r.plot, w = peringatan(p), beda = p.p1 !== p.saran1 || p.p2 !== p.saran2;
+      var dpaHtml = pl.dpa
+        ? '<div class="dpa-kartu"><b>DPA:</b> ' + esc(pl.dpa.nama) + ' <span class="kel ' + pl.dpa.kelompok + '">urutan ' + esc(pl.dpa.urut) + '</span>' +
+          '<span class="peran">→ Pembimbing ' + (pl.peranDpa === 'P1' ? 'I' : 'II') + '</span><div class="ket" style="margin-top:4px">' + esc(pl.alasanPeran) + '</div></div>'
+        : '<div class="dpa-kartu"><b>DPA:</b> ' + esc(r.dpa || 'tidak ditemukan') + '<div class="ket" style="margin-top:4px">' + esc(pl.catatan.join(' ')) + '</div></div>';
+      h += '<div class="item' + (PILIH[r.baris] ? ' pilih' : '') + (beda ? ' berubah' : '') + '" data-b="' + r.baris + '">' +
+        '<div><input type="checkbox" class="cek" data-b="' + r.baris + '"' + (PILIH[r.baris] ? ' checked' : '') + '></div><div>' +
+        '<div class="kepala"><b>' + esc(r.nama) + '</b><span class="mono">' + esc(r.nim) + '</span><span>Pengajuan: ' + esc(tglIndo(r.tglAju)) + '</span><span class="ket" style="margin:0">Diajukan ' + esc(r.tglAjukan) + '</span></div>' +
+        '<div style="font-weight:700;font-size:16px;line-height:1.35">' + esc(r.judul) + '</div>' + dpaHtml +
+        '<div class="dua">' + slotHtml(r, 1, p) + slotHtml(r, 2, p) + '</div>' +
+        (pl.catatan.length && pl.dpa ? '<div class="ket peringatan">' + esc(pl.catatan.join(' ')) + '</div>' : '') +
+        (w.length ? '<div class="ket peringatan">' + w.map(esc).join(' ') + '</div>' : '') +
+        '<div class="aksi"><div class="isi"><label>Catatan (opsional untuk setuju, wajib untuk mengembalikan)</label><input class="cat" data-b="' + r.baris + '" value="' + esc(p.catatan) + '"></div>' +
+        (beda ? '<button class="btn btn-kecil" onclick="pakaiRek(' + r.baris + ')">↺ Saran sistem</button>' : '') +
+        '<button class="btn btn-kecil" onclick="kembalikan(' + r.baris + ')">Kembalikan ke admin</button>' +
+        '<button class="btn btn-lime" onclick="setujui([' + r.baris + '])">✓ Setujui plotting</button></div>' +
+        '</div></div>';
+    });
+    $('daftar').innerHTML = h;
+    $('pilihSemua').checked = rows.every(function (r) { return PILIH[r.baris]; });
+    gambarRekap();
+  }
+  /** Rekap realtime bulan berjalan: hasil persetujuan + rencana yang sedang dipilih. */
+  function gambarRekap() {
+    var ren = rencana(-1);
+    var rows = DATA.dosen.map(function (d) { var t = d.bulanP1 + d.bulanP2; return { d: d, t: t, r: ren[d.nip] || 0 }; });
+    var maks = Math.max.apply(null, rows.map(function (x) { return x.t + x.r; }).concat([0]));
+    var nol = rows.filter(function (x) { return x.t + x.r === 0; }).length;
+    var h = '<h3>Rekap Pembimbing · ' + esc(DATA.bulan) + '</h3><div class="ket" style="margin:2px 0 8px">Realtime · diperbarui ' + esc(DATA.waktu) + '. Hijau = belum membimbing bulan ini (' + nol + ' dosen).' +
+      (DATA.kuotaBulanan ? ' Kuota ' + DATA.kuotaBulanan + '/bulan.' : '') + ' <span class="rencana">+n</span> = rencana yang sedang Anda pilih.</div>' +
+      '<table><thead><tr><th>#</th><th>Dosen</th><th>P1</th><th>P2</th><th>Total</th></tr></thead><tbody>';
+    rows.forEach(function (x) {
+      var tot = x.t + x.r;
+      h += '<tr class="' + (tot === 0 ? 'nol' : (maks > 1 && tot === maks ? 'tinggi' : '')) + '"><td>' + esc(x.d.urut) + '</td><td>' + esc(pendek(x.d.nama)) + ' <span class="kel ' + x.d.kelompok + '">' + x.d.kelompok + '</span></td>' +
+        '<td>' + x.d.bulanP1 + '</td><td>' + x.d.bulanP2 + '</td><td><b>' + x.t + '</b>' + (x.r ? ' <span class="rencana">+' + x.r + '</span>' : '') + '</td></tr>';
+    });
+    $('rekap').innerHTML = h + '</tbody></table><div class="ket" style="margin-top:8px">Kelompok P1 = ' + DATA.batasP1 + ' dosen teratas menurut golongan, jabatan, dan TMT CPNS.</div>';
+  }
+  $('daftar').addEventListener('change', function (e) {
+    var t = e.target, b = +t.dataset.b; if (!b) return;
+    var r = DATA.antri.filter(function (x) { return x.baris === b; })[0], p = pilihan(r);
+    if (t.classList.contains('cek')) { if (t.checked) PILIH[b] = 1; else delete PILIH[b]; t.closest('.item').classList.toggle('pilih', t.checked); return; }
+    if (t.classList.contains('s1')) p.p1 = t.value;
+    if (t.classList.contains('s2')) p.p2 = t.value;
+    if (t.classList.contains('s1') || t.classList.contains('s2')) gambarAntri();
+  });
+  $('daftar').addEventListener('input', function (e) {
+    var t = e.target; if (!t.classList.contains('cat')) return;
+    var r = DATA.antri.filter(function (x) { return x.baris === +t.dataset.b; })[0]; pilihan(r).catatan = t.value;
+  });
+  $('pilihSemua').onchange = function () { var on = this.checked; PILIH = {}; if (on) DATA.antri.forEach(function (r) { PILIH[r.baris] = 1; }); gambarAntri(); };
+  function pakaiRek(b) { var r = DATA.antri.filter(function (x) { return x.baris === b; })[0]; var cat = pilihan(r).catatan; delete PIL[b]; pilihan(r).catatan = cat; isiSisa(r); gambarAntri(); }
+  function setujui(daftar) {
+    var items = [], salah = [], yunior = 0;
+    daftar.forEach(function (b) {
+      var r = DATA.antri.filter(function (x) { return x.baris === b; })[0], p = pilihan(r);
+      var w = peringatan(p);
+      if (w.some(function (x) { return x.indexOf('yunior') >= 0; })) yunior++;
+      w = w.filter(function (x) { return x.indexOf('yunior') < 0; });
+      if (w.length) salah.push(r.nama + ': ' + w.join(' '));
+      items.push({ baris: b, p1: p.p1, p2: p.p2, catatan: p.catatan });
+    });
+    if (salah.length) { toast(salah.slice(0, 2).join(' · ')); return; }
+    if (!confirm('Setujui plotting ' + items.length + ' mahasiswa?' + (yunior ? '\n\nPerhatian: ' + yunior + ' data memiliki Pembimbing I yang lebih yunior dari Pembimbing II.' : '') + '\n\nSetelah disetujui, data muncul di menu Cetak SK admin dan pembimbing terkunci.')) return;
+    api('apiSekSetujui', [items], function (d) { daftar.forEach(function (b) { delete PILIH[b]; delete PIL[b]; }); terima(d); }, 'Menyimpan plotting…');
+  }
+  function setujuiTerpilih() {
+    var b = Object.keys(PILIH).map(Number);
+    if (!b.length) { toast('Centang data yang akan disetujui.'); return; }
+    setujui(b);
+  }
+  function kembalikan(b) {
+    var r = DATA.antri.filter(function (x) { return x.baris === b; })[0], p = pilihan(r);
+    var cat = (p.catatan || '').trim() || prompt('Alasan dikembalikan ke admin (mis. judul perlu diperbaiki):', '');
+    if (!cat || !cat.trim()) { toast('Catatan alasan wajib diisi untuk mengembalikan.'); return; }
+    api('apiSekKembalikan', [[{ baris: b, catatan: cat }]], function (d) { delete PILIH[b]; delete PIL[b]; terima(d); }, 'Mengembalikan…');
+  }
+
+  // ---------- Riwayat ----------
+  $('cari').addEventListener('input', gambarRiwayat);
+  function gambarRiwayat() {
+    var q = $('cari').value.toLowerCase().trim();
+    var rows = DATA.riwayat.filter(function (r) { return !q || [r.nim, r.nama, r.judul, r.p1, r.p2].join(' ').toLowerCase().indexOf(q) >= 0; });
+    if (!rows.length) { $('riwayat').innerHTML = '<div class="kosong">Belum ada keputusan.</div>'; return; }
+    var h = '<div class="skrol"><table><thead><tr><th>Keputusan</th><th>Mahasiswa</th><th>Judul</th><th>Pembimbing</th><th>Catatan</th><th>Status SK</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var setuju = r.verif === 'Disetujui Sekprodi', dicetak = r.status === 'Sudah dicetak' || r.status === 'Perlu cetak ulang';
+      h += '<tr><td><span class="tag ' + (setuju ? 'setuju' : 'kembali') + '">' + esc(setuju ? 'Disetujui' : 'Dikembalikan') + '</span><div class="ket">' + esc(r.tglVerif) + '</div></td>' +
+        '<td><b>' + esc(r.nama) + '</b><div class="mono ket">' + esc(r.nim) + '</div></td><td style="max-width:360px">' + esc(r.judul) + '</td>' +
+        '<td>' + (setuju ? '1. ' + esc(r.p1) + '<br>2. ' + esc(r.p2) + (r.p1 !== r.rekP1 || r.p2 !== r.rekP2 ? '<div class="ket">Diubah dari rekomendasi aplikasi</div>' : '') : '-') + '</td>' +
+        '<td>' + esc(r.catatan || '') + '</td><td>' + esc(setuju ? (dicetak ? 'Sudah dicetak' + (r.nomor ? ' · ' + r.nomor : '') : 'Menunggu dicetak admin') : 'Diperbaiki admin') + '</td>' +
+        '<td>' + (setuju && !dicetak ? '<button class="btn btn-kecil" onclick="batal(' + r.baris + ')">Batalkan</button>' : '') + '</td></tr>';
+    });
+    $('riwayat').innerHTML = h + '</tbody></table></div>';
+  }
+  function batal(b) {
+    if (!confirm('Batalkan persetujuan ini? Data akan kembali ke antrean verifikasi Anda (hanya bisa selama SK belum dicetak).')) return;
+    api('apiSekBatal', [b], terima, 'Membatalkan…');
+  }
+
+  // ---------- Beban ----------
+  function gambarBeban() {
+    var rows = DATA.dosen.slice().sort(function (a, b) { return (a.urut || 99) - (b.urut || 99); });
+    var h = '<div class="skrol"><table><thead><tr><th>#</th><th>Dosen</th><th>Pangkat / Gol</th><th>Jabatan · TMT CPNS</th><th>Keahlian</th><th>Kelompok</th><th>Bulan ini</th><th>Beban 12 bln</th></tr></thead><tbody>';
+    var maks = Math.max.apply(null, rows.map(function (d) { return d.beban; }).concat([1]));
+    rows.forEach(function (d) {
+      h += '<tr><td>' + esc(d.urut) + '</td><td><b>' + esc(d.nama) + '</b><div class="mono ket">' + esc(d.nip) + '</div></td><td>' + esc([d.pangkat, d.gol].filter(Boolean).join(' · ')) + '</td><td>' + esc(d.jabatan || '-') + '<div class="ket">' + esc(tglIndo(d.tmtCpns)) + '</div>' +
+        '</td><td style="max-width:300px">' + esc(d.keahlian || '-') + '</td><td><span class="kel ' + d.kelompok + '">' + d.kelompok + '</span></td><td>' + (d.bulanP1 + d.bulanP2) + '</td>' +
+        '<td style="min-width:140px"><div style="display:flex;align-items:center;gap:8px"><b>' + d.beban + '</b><span style="flex:1;height:10px;border:1.5px solid var(--hitam);border-radius:6px;overflow:hidden"><span style="display:block;height:100%;width:' + Math.round(d.beban / maks * 100) + '%;background:var(--marun)"></span></span></div></td></tr>';
+    });
+    $('beban').innerHTML = h + '</tbody></table></div>';
+  }
+
+  setInterval(function () {
+    if (!TOKEN || !DATA || document.hidden || $('muat').classList.contains('tampil')) return;
+    var a = document.activeElement; if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+    google.script.run.withSuccessHandler(terima).withFailureHandler(function () {}).apiSekData(TOKEN);
+    muatPsk(true);
+  }, 60000);
+</script>
+<style>
+  .psk { background: var(--putih); border: 2px solid var(--hitam); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 4px 4px 0 var(--hitam); }
+  .psk .atas { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+  .psk .blok { border-top: 1.5px dashed var(--garis); margin-top: 12px; padding-top: 12px; }
+  .psk h4 { font-family: 'Barlow Condensed'; text-transform: uppercase; font-size: 17px; margin: 0 0 6px; letter-spacing: .3px; }
+  .psk .jl { color: var(--abu); font-size: 14px; } .psk .jb { font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .psk mark { background: var(--kuning); padding: 0 2px; border-radius: 3px; }
+  .psk .ok { background: #e8f8d6; border: 1.5px solid var(--hitam); border-radius: 8px; padding: 6px 10px; font-size: 14px; margin: 6px 0; }
+  .psk .no { background: #ffd9df; border: 1.5px solid var(--hitam); border-radius: 8px; padding: 6px 10px; font-size: 14px; margin: 6px 0; }
+  .psk textarea { width: 100%; min-height: 56px; }
+  .psk .aksi { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .psk .pilihan label { display: inline-flex; gap: 6px; align-items: center; margin: 0 18px 0 0; font-weight: 600; cursor: pointer; text-transform: none; font-family: inherit; font-size: 15px; letter-spacing: 0; color: var(--hitam); width: auto; }
+  .psk .pilihan input { width: 17px; height: 17px; margin: 0; }
+  .psk select { width: 100%; }
+</style>
+<script>
+  var PSK = null;
+  function muatPsk(diam) {
+    if (!TOKEN) return;
+    var a = document.activeElement;
+    if (diam && PSK && a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && $('tabp').contains(a)) return; // jangan ganggu yang sedang mengetik
+    var r = google.script.run.withSuccessHandler(function (d) {
+      var ids = function (x) { return x ? x.antri.map(function (o) { return o.id; }).join(',') : null; };
+      var lama = PSK ? PSK.antri.length : null, sama = ids(PSK) === ids(d) && diam;
+      PSK = d; $('nPsk').textContent = d.antri.length;
+      if (lama !== null && d.antri.length > lama) toast('🔔 Ada ' + (d.antri.length - lama) + ' ajuan perbaikan SK baru dari mahasiswa.');
+      if (TAB === 'p' && !sama) gambarPsk();
+    }).withFailureHandler(function () {});
+    r.apiSekPerbaikan(TOKEN);
+  }
+  var _gambarAsli = gambar;
+  gambar = function () { _gambarAsli(); if (TAB === 'p') { if (PSK) gambarPsk(); else muatPsk(); } };
+  function tandai(lama, baru) {
+    var ada = {}; String(lama || '').toLowerCase().split(/\s+/).forEach(function (w) { ada[w.replace(/[^\w]/g, '')] = 1; });
+    return String(baru || '').split(/\s+/).map(function (w) { return ada[w.toLowerCase().replace(/[^\w]/g, '')] ? esc(w) : '<mark>' + esc(w) + '</mark>'; }).join(' ');
+  }
+  function gambarPsk() {
+    var A = PSK.antri;
+    $('pskAntri').innerHTML = !A.length ? '<div class="kosong">Tidak ada ajuan perbaikan SK yang menunggu. ✓</div>' : A.map(function (o, i) {
+      var h = '<div class="psk" id="psk' + i + '"><div class="atas"><b style="font-size:17px">' + esc(o.nama) + '</b><span class="mono">' + esc(o.nim) + '</span>' +
+        (o.gantiJudul ? '<span class="tag tunggu">Perubahan judul</span>' : '') + (o.gantiPemb ? '<span class="tag ulang">Penggantian pembimbing</span>' : '') +
+        '<span class="ket" style="margin:0">diajukan ' + esc(o.waktu) + ' · SK lama ' + esc(o.nomorLama || '-') + '</span></div>' +
+        '<div style="margin-top:8px"><b>Alasan mahasiswa:</b> ' + esc(o.alasan) + '</div>';
+      if (o.gantiJudul) {
+        var b = o.banding || {}, c = o.cekUlang || {};
+        h += '<div class="blok"><h4>Perubahan judul · ' + esc(o.kategori) + '</h4>' +
+          '<div class="jl">Judul lama: ' + esc(o.judulLama) + '</div><div class="jb" style="margin-top:4px">Judul baru: ' + tandai(o.judulLama, o.judulBaru) + '</div>' +
+          '<div class="' + (b.boleh ? 'ok' : 'no') + '"><b>Aturan perubahan:</b> ' + esc(b.ringkas || o.ubah) + (b.boleh ? ' — sesuai ketentuan' : ' — ' + esc(b.pesan)) + '</div>' +
+          '<div class="' + (c.hasil === 'DITERIMA' ? 'ok' : 'no') + '"><b>Cek kemiripan ulang:</b> ' + esc(c.hasil) +
+          ((c.mirip || []).length ? ' <details style="display:inline"><summary style="cursor:pointer;display:inline;color:var(--marun)">judul mirip (' + c.mirip.length + ')</summary>' +
+            c.mirip.map(function (m) { return '<div class="ket">' + m.skor + '% · ' + esc(m.judul) + ' — ' + esc(m.nama) + ' (' + esc(m.nim) + ')</div>'; }).join('') + '</details>' : '') + '</div>' +
+          (o.gantiPemb ? '<div class="pilihan" style="margin:8px 0"><label><input type="radio" name="kj' + i + '" value="1" checked onchange="$(\'jf' + i + '\').disabled=false"> Setujui perubahan judul</label>' +
+            '<label><input type="radio" name="kj' + i + '" value="0" onchange="$(\'jf' + i + '\').disabled=true"> Tidak setujui perubahan judul</label></div>' : '') +
+          '<label class="ket" for="jf' + i + '">Judul yang disetujui (boleh disunting)</label><textarea id="jf' + i + '">' + esc(o.judulBaru) + '</textarea></div>';
+      }
+      if (o.gantiPemb) {
+        var tetap = o.slot === 'P1' ? o.p2Lama : o.p1Lama, calon = o.calon || [], nip = {};
+        calon.forEach(function (x) { nip[x.nama] = 1; });
+        var opsi = '<optgroup label="Rekomendasi sistem">' + calon.map(function (x, k) { return '<option value="' + esc(x.nama) + '">' + (k === 0 ? '★ ' : '') + esc(x.nama) + ' — ' + (x.bulanIni ? x.bulanIni + '× bulan ini' : 'belum membimbing bulan ini') + (x.skor ? ', keahlian cocok' : '') + '</option>'; }).join('') + '</optgroup>' +
+          '<optgroup label="Pilih manual (semua dosen aktif)">' + PSK.dosen.filter(function (d) { return !nip[d.nama] && d.nama !== tetap && d.nama !== o.diganti; }).map(function (d) { return '<option value="' + esc(d.nama) + '">' + esc(d.nama) + '</option>'; }).join('') + '</optgroup>';
+        h += '<div class="blok"><h4>Penggantian Pembimbing ' + (o.slot === 'P1' ? 'I' : 'II') + ' · ' + esc(o.alasanP) + '</h4>' +
+          '<div>Diganti: <b>' + esc(o.diganti) + '</b> · Pembimbing ' + (o.slot === 'P1' ? 'II' : 'I') + ' tetap: <b>' + esc(tetap) + '</b></div>' +
+          '<label class="ket" for="pg' + i + '" style="margin-top:8px;display:block">Dosen pengganti</label><select id="pg' + i + '" onchange="infoPg(' + i + ')">' + opsi + '</select>' +
+          '<div class="ket" id="pgInfo' + i + '"></div></div>';
+      }
+      h += '<div class="blok"><label class="ket" for="ct' + i + '">Catatan untuk mahasiswa (wajib bila menolak)</label><textarea id="ct' + i + '" placeholder="Catatan terhadap judul atau keputusan"></textarea>' +
+        '<div class="aksi"><button class="btn btn-lime" onclick="setujuiPsk(' + i + ')">✓ Setujui &amp; teruskan ke Admin SK</button><button class="btn btn-marun" onclick="tolakPsk(' + i + ')">✕ Tolak ajuan</button></div></div></div>';
+      return h;
+    }).join('');
+    A.forEach(function (o, i) { if (o.gantiPemb) infoPg(i); });
+    var R = PSK.riwayat, tag = { 'Disetujui Sekprodi': 'tunggu', 'SK perbaikan dicetak': 'setuju', 'Sudah diambil': 'setuju', 'Ditolak Sekprodi': 'kembali' };
+    $('pskRiwayat').innerHTML = R.length ? '<div class="skrol"><table><thead><tr><th>Mahasiswa</th><th>Jenis</th><th>Keputusan</th><th>Status</th></tr></thead><tbody>' + R.map(function (o) {
+      return '<tr><td><b>' + esc(o.nama) + '</b><div class="ket mono">' + esc(o.nim) + '</div></td><td>' + esc(o.jenis) + '<div class="ket">' + esc(o.waktu) + '</div></td><td>' +
+        (o.kepJudul ? 'Judul: ' + esc(o.kepJudul) + (o.judulFinal ? '<div class="ket">' + esc(o.judulFinal) + '</div>' : '') : '') +
+        (o.pengganti ? '<div>' + esc(o.diganti) + ' → <b>' + esc(o.pengganti) + '</b></div>' : '') + (o.catatan ? '<div class="ket">Catatan: ' + esc(o.catatan) + '</div>' : '') + '</td>' +
+        '<td><span class="tag ' + (tag[o.status] || 'belum') + '">' + esc(o.status) + '</span><div class="ket">' + esc(o.putus) + (o.nomorBaru ? '<br>' + esc(o.nomorBaru) : '') + '</div></td></tr>';
+    }).join('') + '</tbody></table></div>' : '<div class="kosong">Belum ada riwayat.</div>';
+  }
+  function infoPg(i) {
+    var o = PSK.antri[i], n = $('pg' + i).value, c = (o.calon || []).filter(function (x) { return x.nama === n; })[0];
+    $('pgInfo' + i).innerHTML = c ? (c === o.calon[0] ? '★ Rekomendasi utama · ' : '') + esc(c.alasan) : 'Dipilih manual — di luar daftar rekomendasi (periksa senioritas terhadap pembimbing yang tetap).';
+  }
+  function setujuiPsk(i) {
+    var o = PSK.antri[i], kj = document.querySelector('input[name="kj' + i + '"]:checked');
+    var setJ = o.gantiJudul ? (kj ? kj.value === '1' : true) : false;
+    var kep = { id: o.id, setujuiJudul: setJ, judulFinal: o.gantiJudul ? $('jf' + i).value : '', pengganti: o.gantiPemb ? $('pg' + i).value : '', catatan: $('ct' + i).value };
+    if (o.gantiJudul && !setJ && !kep.catatan.trim()) { toast('Tuliskan catatan mengapa perubahan judul tidak disetujui.'); $('ct' + i).focus(); return; }
+    var ringkas = [setJ ? 'Judul baru disetujui' : o.gantiJudul ? 'Judul TIDAK diubah' : '', o.gantiPemb ? 'Pengganti: ' + kep.pengganti : ''].filter(String).join('\n');
+    if (!confirm('Setujui perbaikan SK ' + o.nama + ' dan teruskan ke Admin SK?\n\n' + ringkas)) return;
+    api('apiSekSetujuiPerbaikan', [kep], function (d) { PSK = d; $('nPsk').textContent = d.antri.length; gambarPsk(); toast(d.pesan); }, 'Menyimpan keputusan…');
+  }
+  function tolakPsk(i) {
+    var o = PSK.antri[i], c = $('ct' + i).value.trim();
+    if (!c) { toast('Tuliskan catatan alasan penolakan.'); $('ct' + i).focus(); return; }
+    if (!confirm('Tolak ajuan perbaikan SK ' + o.nama + '?\n\nCatatan: ' + c)) return;
+    api('apiSekTolakPerbaikan', [o.id, c], function (d) { PSK = d; $('nPsk').textContent = d.antri.length; gambarPsk(); toast(d.pesan); }, 'Menyimpan keputusan…');
+  }
+</script>
+</body>
+</html>

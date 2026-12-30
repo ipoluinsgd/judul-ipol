@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Judul Skripsi | Ilmu Politik UIN SGD Bandung</title>
+<link rel="icon" href="assets/logo-emblem.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<script>
+/* alamat gaya lama ?hal=mahasiswa dst. tetap berfungsi */
+(function () { var m = /[?&]hal=(mahasiswa|petugas|sekprodi|admin)\b/.exec(location.search); if (m) location.replace(m[1] + '.html'); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>var LOGO_PRODI = 'assets/logo-prodi.png', LOGO_UIN = 'assets/logo-uin.png', LOGO_EMBLEM = 'assets/logo-emblem.png';</script>
+<script src="js/config.js?v=1"></script>
+<script src="js/jembatan.js?v=1"></script>
+<style>
+  :root {
+    --marun: #A51D36; --marun-tua: #8C1A2E; --marun-gelap: #6E1424;
+    --hitam: #070606; --krem: #F3EDE3; --krem-2: #EBE7DF; --kuning: #FFD84D; --lime: #C9F26B;
+    --abu: #5d5651; --garis: #ded6c9; --ok: #2f7d32; --ok-bg: #eef8dc; --tolak-bg: #fbe9ec;
+    --r: 14px; --bayang: 0 10px 30px rgba(7,6,6,.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; font-family: Barlow, system-ui, sans-serif; color: var(--hitam); background: var(--krem); font-size: 16px; line-height: 1.5; }
+  a { color: var(--marun); }
+  h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; letter-spacing: .3px; margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header { background: var(--marun); color: var(--krem); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 0 var(--hitam); }
+  .bar { display: flex; align-items: center; gap: 16px; min-height: 68px; }
+  .merek { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-uin { height: 40px; opacity: .92; }
+  .pemisah { width: 2px; height: 34px; background: rgba(243,237,227,.35); border-radius: 2px; }
+  .logo-prodi { height: 38px; }
+  .nav { margin-left: auto; display: flex; gap: 2px; flex-wrap: nowrap; }
+  .nav button { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; white-space: nowrap; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--krem); background: transparent; border: 0; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  .nav button:hover { background: rgba(255,255,255,.1); }
+  .nav button.aktif { background: var(--kuning); color: var(--hitam); }
+  .menu-hp { display: none; margin-left: auto; background: var(--kuning); color: var(--hitam); border: 2px solid var(--hitam); font-family: Anton, sans-serif; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+
+  /* Hero */
+  .hero { background: var(--marun); color: var(--krem); position: relative; overflow: hidden; padding: 56px 0 72px;
+    background-image: radial-gradient(rgba(0,0,0,.18) 1px, transparent 1px); background-size: 6px 6px; }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--krem);
+    clip-path: polygon(0 60%, 4% 20%, 9% 70%, 14% 30%, 20% 80%, 26% 25%, 31% 65%, 37% 15%, 43% 70%, 49% 30%, 55% 75%, 61% 20%, 67% 65%, 73% 25%, 79% 80%, 85% 30%, 91% 70%, 96% 20%, 100% 55%, 100% 100%, 0 100%); }
+  .chip-hitam { display: inline-block; background: var(--hitam); color: var(--krem); font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px; padding: 6px 12px; transform: rotate(-2deg); font-size: 14px; }
+  .hero h1 { font-family: 'Permanent Marker', cursive; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; margin: 18px 0 10px; font-weight: 400; }
+  .hero h1 span { background: var(--kuning); color: var(--hitam); padding: 0 10px; display: inline-block; transform: rotate(-1deg); }
+  .hero p { max-width: 640px; font-size: 18px; opacity: .95; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase; letter-spacing: .5px;
+    border: 2px solid var(--hitam); border-radius: 10px; padding: 11px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none; transition: transform .08s ease, box-shadow .08s ease; box-shadow: 4px 4px 0 var(--hitam); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--hitam); }
+  .btn[disabled] { opacity: .5; cursor: not-allowed; }
+  .btn-kuning { background: var(--kuning); color: var(--hitam); }
+  .btn-krem { background: var(--krem); color: var(--hitam); }
+  .btn-marun { background: var(--marun); color: var(--krem); }
+  .btn-hitam { background: var(--hitam); color: var(--krem); border-color: var(--hitam); box-shadow: 4px 4px 0 var(--marun); }
+  .btn-kecil { font-size: 15px; padding: 7px 12px; box-shadow: 3px 3px 0 var(--hitam); }
+
+  /* Sections */
+  main { padding: 30px 0 80px; }
+  .hal { display: none; animation: muncul .25s ease; }
+  .hal.aktif { display: block; flex: 1; }
+  @keyframes muncul { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .judul-hal { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 18px; flex-wrap: wrap; }
+  .judul-hal h2 { font-family: Anton, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase; }
+  .judul-hal .sub { color: var(--abu); }
+  .kartu { background: #fff; border: 2px solid var(--hitam); border-radius: var(--r); padding: 22px; box-shadow: 6px 6px 0 var(--hitam); }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: start; }
+  .stat { background: var(--hitam); color: var(--krem); border-radius: var(--r); padding: 18px; position: relative; overflow: hidden; }
+  .stat .angka { font-family: Anton, sans-serif; font-size: 40px; color: var(--kuning); line-height: 1; }
+  .stat .ket { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-weight: 700; letter-spacing: .5px; opacity: .85; margin-top: 6px; }
+  .stat:nth-child(2) .angka { color: var(--lime); }
+  .stat:nth-child(3) { background: var(--marun); } .stat:nth-child(3) .angka { color: var(--krem); }
+  .langkah { counter-reset: l; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
+  .langkah div { background: #fff; border: 2px solid var(--hitam); border-radius: var(--r); padding: 18px 16px 16px; position: relative; }
+  .langkah div::before { counter-increment: l; content: counter(l); position: absolute; top: -16px; left: 14px; background: var(--kuning);
+    border: 2px solid var(--hitam); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-family: Anton, sans-serif; }
+  .langkah b { font-family: 'Barlow Condensed', sans-serif; font-size: 19px; text-transform: uppercase; display: block; margin-top: 6px; }
+  .langkah span { color: var(--abu); font-size: 15px; }
+
+  /* Form */
+  label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; font-size: 15px; display: block; margin-bottom: 6px; }
+  .bidang { margin-bottom: 16px; }
+  input, select, textarea { width: 100%; font: inherit; padding: 11px 13px; border: 2px solid var(--hitam); border-radius: 10px; background: #fff; color: var(--hitam); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--kuning); outline-offset: 1px; }
+  textarea { min-height: 120px; resize: vertical; }
+  .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bantu { font-size: 13.5px; color: var(--abu); margin-top: 5px; }
+  .hitung { float: right; font-size: 13px; color: var(--abu); }
+
+  .koreksi { border: 2px dashed var(--marun); background: #fff7f8; border-radius: 12px; padding: 14px; margin: -4px 0 16px; display: none; }
+  .koreksi.tampil { display: block; }
+  .koreksi h4 { margin: 0 0 8px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 16px; color: var(--marun); }
+  .saran { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--hitam); background: #fff; border-radius: 999px;
+    padding: 3px 10px; margin: 0 6px 6px 0; font-size: 14px; cursor: pointer; }
+  .saran s { color: #a33; } .saran b { color: var(--ok); }
+  .saran.dipakai { background: var(--lime); }
+  .pratinjau { background: var(--krem); border-radius: 8px; padding: 10px 12px; font-weight: 600; margin: 6px 0 10px; }
+
+  .info-nim { border-left: 6px solid var(--kuning); background: #fffbe9; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; display: none; font-size: 15px; }
+  .info-nim.tampil { display: block; }
+
+  /* Hasil */
+  .hasil { margin-top: 22px; display: none; }
+  .hasil.tampil { display: block; animation: muncul .3s ease; }
+  .vonis { border: 2px solid var(--hitam); border-radius: var(--r); overflow: hidden; box-shadow: 6px 6px 0 var(--hitam); background: #fff; }
+  .vonis-kepala { padding: 18px 22px; display: flex; gap: 14px; align-items: center; }
+  .vonis-kepala .ikon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; border: 2px solid var(--hitam); flex: none; }
+  .vonis-kepala h3 { font-family: Anton, sans-serif; font-weight: 400; font-size: 28px; text-transform: uppercase; line-height: 1.1; }
+  .vonis.terima .vonis-kepala { background: var(--lime); } .vonis.terima .ikon { background: #fff; }
+  .vonis.tolak .vonis-kepala { background: var(--marun); color: var(--krem); } .vonis.tolak .ikon { background: var(--kuning); color: var(--hitam); }
+  .vonis.info .vonis-kepala { background: var(--kuning); } .vonis.info .ikon { background: #fff; }
+  .vonis-isi { padding: 20px 22px; }
+  .judul-final { font-weight: 700; font-size: 18px; background: var(--krem); border-radius: 10px; padding: 12px 14px; margin: 8px 0 14px; }
+  .titik { display: inline-flex; gap: 6px; vertical-align: middle; margin-left: 6px; }
+  .titik i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--hitam); background: #fff; display: inline-block; }
+  .titik i.pakai { background: var(--marun); }
+  .sumber { border: 2px solid var(--hitam); border-radius: 12px; padding: 14px 16px; margin-top: 12px; background: #fff; }
+  .sumber.utama { background: var(--tolak-bg); }
+  .sumber .jdl { font-weight: 700; margin-bottom: 8px; }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 16px; font-size: 14.5px; }
+  .meta div span { display: block; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; color: var(--abu); font-size: 12.5px; letter-spacing: .4px; }
+  .skor { float: right; font-family: Anton, sans-serif; font-size: 22px; color: var(--marun); }
+  .label { display: inline-block; font-size: 12.5px; border-radius: 999px; padding: 2px 9px; margin: 6px 6px 0 0; border: 1.5px solid var(--hitam); background: #fff; }
+  .label.var { background: #fff3c4; } .label.lok { background: #ffd9df; }
+  .baris-aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* Status */
+  .linimasa { list-style: none; padding: 0; margin: 10px 0 0; border-left: 3px solid var(--marun); }
+  .linimasa li { padding: 6px 0 10px 16px; position: relative; font-size: 15px; }
+  .linimasa li::before { content: ''; position: absolute; left: -9px; top: 11px; width: 13px; height: 13px; border-radius: 50%; background: var(--kuning); border: 2px solid var(--hitam); }
+  .linimasa li:last-child { font-weight: 700; }
+
+  /* Jelajah */
+  .cari { display: grid; grid-template-columns: 1fr 160px; gap: 12px; }
+  .daftar { display: grid; gap: 10px; margin-top: 16px; }
+  .item { background: #fff; border: 2px solid var(--hitam); border-radius: 12px; padding: 12px 14px; }
+  .item small { color: var(--abu); font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .4px; }
+
+  /* Panduan */
+  .aturan { margin: 0; padding-left: 20px; } .aturan li { margin-bottom: 8px; }
+  details { border: 2px solid var(--hitam); border-radius: 12px; background: #fff; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  .cek-baris { display: grid; grid-template-columns: 170px 1fr; gap: 4px 14px; font-size: 15px; }
+  .cek-baris span { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; color: var(--abu); font-size: 13px; letter-spacing: .4px; padding-top: 2px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: .5px; }
+  .cc { background: var(--hitam); color: var(--krem); border-radius: var(--r); padding: 22px; }
+  .cc .nomor { font-family: Anton, sans-serif; font-size: 34px; color: var(--kuning); letter-spacing: 1px; }
+
+  /* Footer & WA */
+  footer { background: var(--marun); color: var(--krem); padding: 28px 0; border-top: 3px solid var(--hitam); }
+  footer .wrap { display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+  footer a { color: var(--kuning); }
+  .wa { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: #25D366; color: #fff; border: 2px solid var(--hitam); border-radius: 999px;
+    padding: 10px 16px 10px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 4px 4px 0 var(--hitam); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+  .wa svg { width: 26px; height: 26px; }
+
+  /* Loading & modal */
+  .muat { position: fixed; inset: 0; background: rgba(7,6,6,.55); display: none; place-items: center; z-index: 50; }
+  .muat.tampil { display: grid; }
+  .muat div { background: var(--krem); border: 2px solid var(--hitam); border-radius: var(--r); padding: 22px 28px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; text-transform: uppercase; }
+  .putar { width: 42px; height: 42px; border: 5px solid var(--garis); border-top-color: var(--marun); border-radius: 50%; animation: putar 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes putar { to { transform: rotate(360deg); } }
+  .modal { position: fixed; inset: 0; background: rgba(7,6,6,.6); display: none; z-index: 60; padding: 20px; }
+  .modal.tampil { display: grid; place-items: center; }
+  .modal-isi { background: var(--krem); border: 2px solid var(--hitam); border-radius: var(--r); width: min(900px, 100%); height: min(92vh, 1000px); display: flex; flex-direction: column; overflow: hidden; }
+  .modal-kepala { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--hitam); color: var(--krem); flex-wrap: wrap; }
+  .modal-kepala b { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 18px; margin-right: auto; }
+  .modal iframe { flex: 1; border: 0; background: #fff; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--hitam); color: var(--krem); padding: 12px 18px; border-radius: 10px; z-index: 70; display: none; max-width: 90vw; }
+  .toast.tampil { display: block; }
+
+  @media (max-width: 1100px) {
+    .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--marun); flex-direction: column; padding: 10px 20px 16px; border-bottom: 2px solid var(--hitam); }
+    .nav.buka { display: flex; } .menu-hp { display: block; }
+  }
+  .hal { scroll-margin-top: 80px; } #vHasil { scroll-margin-top: 90px; }
+  @media (max-width: 600px) { .cek-baris { grid-template-columns: 1fr; gap: 0; } .cek-baris span { padding-top: 10px; } }
+  @media (max-width: 900px) {
+    .grid-4, .langkah { grid-template-columns: 1fr 1fr; } .grid-2 { grid-template-columns: 1fr; }
+    .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--marun); flex-direction: column; padding: 10px 20px 16px; border-bottom: 2px solid var(--hitam); }
+    .nav.buka { display: flex; } .menu-hp { display: block; } .meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .dua, .cari { grid-template-columns: 1fr; } .logo-prodi { height: 28px; } .logo-uin { height: 32px; } .merek { gap: 10px; } .pemisah { height: 26px; } .wa span { display: none; } .grid-4, .langkah { grid-template-columns: 1fr; } }
+  .ttl { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 22px; margin: 0 0 6px; }
+  .bar-baris, .tema-item summary { display: grid; grid-template-columns: minmax(140px, 230px) 1fr 44px; gap: 10px; align-items: center; padding: 6px 0; }
+  .tema-item summary { cursor: pointer; list-style: none; } .tema-item summary::-webkit-details-marker { display: none; }
+  .tema-item ul { margin: 4px 0 10px 16px; font-size: 14px; } .tema-item[open] summary .bar-nama { color: var(--marun); }
+  .bar-nama { font-weight: 600; font-size: 14px; line-height: 1.25; }
+  .batang { height: 14px; border: 2px solid var(--hitam); border-radius: 8px; overflow: hidden; background: var(--krem); }
+  .batang i { display: block; height: 100%; background: var(--marun); }
+  .bar-baris b, .tema-item b { text-align: right; font-family: 'Barlow Condensed'; font-size: 18px; }
+  table.tren { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.tren th { text-align: center; font-family: 'Barlow Condensed'; text-transform: uppercase; padding: 4px; }
+  table.tren th:first-child, table.tren td:first-child { text-align: left; }
+  table.tren td { padding: 3px; text-align: center; border-bottom: 1px solid var(--krem-2); }
+  table.tren .sel { display: inline-block; min-width: 32px; padding: 3px 0; border-radius: 6px; font-weight: 700; }
+  table.tren tr.jml td { border-top: 2px solid var(--hitam); }
+  .awan { line-height: 1.9; } .awan span { display: inline-block; margin: 0 6px; font-weight: 700; color: var(--marun-tua); }
+  .awan span:nth-child(3n) { color: var(--hitam); } .awan span:nth-child(3n+1) { color: #8a6a00; }
+  .petunjuk-tema { margin-top: 22px; background: var(--kuning); border: 2px solid var(--hitam); border-radius: 12px; padding: 14px 18px; box-shadow: 4px 4px 0 var(--hitam); }
+  ol.aturan-list { margin: 6px 0 0 18px; padding: 0; } ol.aturan-list li { margin-bottom: 9px; }
+  .kosong { color: #6d6560; padding: 10px 0; }
+  @media (max-width: 700px) { .bar-baris, .tema-item summary { grid-template-columns: 1fr 70px 34px; } }
+</style>
+<style>
+  /* Tata letak penuh dan latar emblem Ilmu Politik */
+  .wrap { max-width: 1720px; padding-left: clamp(20px, 3.4vw, 64px); padding-right: clamp(20px, 3.4vw, 64px); }
+  main.wrap { width: 100%; padding: 40px clamp(20px, 3.4vw, 64px) 80px; }
+  /* Emblem bergerak halus: daun bergoyang pada pangkalnya, seluruh pohon mengambang pelan */
+  .lat-ip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .lat-ip svg { position: absolute; overflow: visible; stroke-width: 1.1; animation: apung-ip 16s ease-in-out infinite alternate; }
+  .lat-ip .daun { animation: goyang-ip 9s ease-in-out infinite; } .lat-ip .daun.kiri { animation-name: goyang-ip-kiri; }
+  @keyframes goyang-ip { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(5deg); } }
+  @keyframes goyang-ip-kiri { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes apung-ip { from { transform: translate(0, -10px); } to { transform: translate(0, 12px); } }
+  .lat-hero svg { width: max(56vw, 820px); left: 74%; top: 50%; margin: calc(max(56vw, 820px) / -2) 0 0 calc(max(56vw, 820px) / -2); stroke: rgba(243,237,227,.27); fill: rgba(243,237,227,.035); translate: calc(var(--gx, 0) * 26px) calc(var(--gy, 0) * 18px); transition: translate .9s ease-out; }
+  .lat-hero .batang-ip { stroke-dasharray: 100; animation: gambar-ip 3s ease-out both; }
+  @keyframes gambar-ip { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .lat-atas svg { width: 440px; right: clamp(-50px, 2vw, 60px); top: 50%; margin-top: -220px; stroke: rgba(243,237,227,.34); fill: rgba(243,237,227,.05); stroke-width: 1.4; }
+
+  .hero { display: flex; min-height: min(calc(100vh - 172px), 800px); padding: 0; overflow: visible; }
+  .hero::after { background: var(--hitam); }
+  .hero .hero-isi { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 38px; padding-bottom: 62px; }
+  .hero h1 { font-size: clamp(42px, 5.4vw, 98px); line-height: 1.04; margin: 18px 0 14px; } .hero p { margin: 0; max-width: 40em; font-size: clamp(17px, 1.15vw, 20px); }
+  .cari-hero { width: min(860px, 100%); margin-top: 24px; } .cari-hero label { color: var(--krem); font-size: 16px; }
+  .cari-kotak { position: relative; display: flex; gap: 8px; background: #fff; border: 2px solid var(--hitam); border-radius: 12px; padding: 6px; box-shadow: 5px 5px 0 var(--hitam); } .cari-kotak:focus-within { outline: 3px solid var(--kuning); outline-offset: 2px; }
+  .cari-kotak input { flex: 1; min-width: 0; border: 0; background: none; font-size: 18px; padding: 8px 12px; } .cari-kotak input:focus { outline: 0; } .cari-kotak .btn { box-shadow: none; padding: 9px 18px; }
+  .cari-hasil { position: absolute; left: -2px; right: -2px; top: calc(100% + 10px); z-index: 5; background: #fff; color: var(--hitam); border: 2px solid var(--hitam); border-radius: 12px; box-shadow: 6px 6px 0 var(--hitam); overflow: hidden; } .cari-hasil[hidden] { display: none; }
+  .cari-hasil p { font-size: 15.5px; padding: 16px 18px; opacity: 1; max-width: none; } .cari-hasil ul { list-style: none; margin: 0; padding: 4px 18px; } .cari-hasil li { display: grid; grid-template-columns: 48px 1fr; gap: 10px; padding: 10px 0; font-size: 15px; line-height: 1.4; border-bottom: 1px solid var(--garis); } .cari-hasil li:last-child { border: 0; } .cari-hasil li span { color: var(--marun); font-weight: 700; }
+  .cari-hasil button { width: 100%; border: 0; border-top: 2px solid var(--hitam); background: var(--kuning); font: 800 17px 'Barlow Condensed', sans-serif; text-transform: uppercase; padding: 12px 18px; text-align: left; cursor: pointer; } .cari-hasil button:hover { background: #ffe27a; }
+  .kata-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 32px; margin-top: 14px; font-size: 15.5px; } .kata-hero button { background: none; border: 0; padding: 3px 0; color: var(--krem); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--kuning); text-decoration-thickness: 2px; text-underline-offset: 5px; } .kata-hero button:hover { color: var(--kuning); }
+  .kata-hero button:focus-visible, .awan button:focus-visible, .tema-daftar button:focus-visible, .cari-hasil button:focus-visible { outline: 3px solid var(--kuning); outline-offset: -2px; }
+  .hero .cta { margin-top: 20px; }
+  .hero-angka { background: var(--hitam); color: var(--krem); } .hero-angka #statistik { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .hero-angka .stat, .hero-angka .stat:nth-child(3) { background: none; border-radius: 0; padding: 14px 22px 20px 0; } .hero-angka .stat + .stat { border-left: 2px solid rgba(243,237,227,.22); padding-left: 28px; } .hero-angka .stat .angka, .hero-angka .stat:nth-child(n) .angka { color: var(--kuning); font-size: clamp(32px, 2.6vw, 46px); }
+
+  .judul-hal h2 { font-size: clamp(30px, 2.4vw, 42px); } .judul-hal .sub { font-size: 17px; } .judul-alur { margin-top: 56px; } .langkah { margin-top: 34px; gap: 20px; } .langkah div { padding: 22px 20px 20px; box-shadow: 4px 4px 0 var(--hitam); } .langkah b { font-size: 22px; } .langkah span { font-size: 16px; }
+  .jelajah-tema { display: grid; grid-template-columns: minmax(300px, 5fr) 8fr; background: #fff; border: 2px solid var(--hitam); border-radius: var(--r); overflow: hidden; box-shadow: 6px 6px 0 var(--hitam); } .jelajah-tema > .kosong { padding: 24px; grid-column: 1 / -1; }
+  .tema-daftar { display: flex; flex-direction: column; background: var(--krem-2); border-right: 2px solid var(--hitam); }
+  .tema-daftar button { flex: 1; position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 58px; padding: 9px 22px 14px; border: 0; border-bottom: 1px solid var(--garis); background: none; color: var(--hitam); font: inherit; text-align: left; cursor: pointer; } .tema-daftar button:last-child { border-bottom: 0; }
+  .tema-daftar .tema-nama { font-weight: 600; } .tema-daftar b { font: 400 21px Anton, sans-serif; color: var(--marun); } .tema-daftar i { position: absolute; left: 0; bottom: 0; height: 5px; background: rgba(165,29,54,.38); }
+  .tema-daftar button:hover { background: #fff; } .tema-daftar button[aria-pressed="true"] { background: var(--marun); color: var(--krem); } .tema-daftar button[aria-pressed="true"] b { color: var(--kuning); } .tema-daftar button[aria-pressed="true"] i { background: var(--kuning); }
+  .tema-rinci { padding: 28px clamp(20px, 2.6vw, 44px) 32px; min-width: 0; } .tema-rinci h3 { font-size: 30px; text-transform: uppercase; }
+  .tema-kolom { display: grid; grid-template-columns: minmax(260px, 2fr) 3fr; gap: 28px clamp(24px, 3vw, 52px); margin: 18px 0 24px; align-items: start; }
+  .grafik { display: flex; gap: 10px; align-items: flex-end; min-height: 194px; } .grafik div { flex: 1; text-align: center; font-size: 14px; color: var(--abu); } .grafik i { display: block; background: var(--marun); border: 2px solid var(--hitam); border-radius: 5px 5px 0 0; margin: 5px 0 7px; } .grafik div:last-child i { background: var(--kuning); } .grafik b { color: var(--hitam); font: 400 18px Anton, sans-serif; } .grafik span { display: block; }
+  .contoh h4 { margin: 0 0 6px; font: 700 18px 'Barlow Condensed', sans-serif; text-transform: uppercase; } .contoh ul { list-style: none; margin: 0; padding: 0; } .contoh li { padding: 10px 0; border-bottom: 1px solid var(--garis); font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; } .contoh li:last-child { border: 0; } .contoh p { margin: 0; color: var(--abu); }
+
+  .pita { position: relative; overflow: hidden; background: var(--marun); color: var(--krem); border-bottom: 3px solid var(--hitam); background-image: radial-gradient(rgba(0,0,0,.18) 1px, transparent 1px); background-size: 6px 6px; }
+  .pita .wrap { position: relative; padding-top: 38px; padding-bottom: 36px; } .pita .judul-hal { display: block; margin: 0; padding-right: 120px; } .pita .judul-hal h2 { font-size: clamp(34px, 3.4vw, 60px); line-height: 1.15; } .pita .judul-hal .sub { display: block; margin-top: 6px; color: var(--krem); font-size: 18px; }
+  .awan button { background: none; border: 0; padding: 0 6px; font-family: inherit; font-weight: 700; color: var(--marun-tua); cursor: pointer; line-height: 1.6; } .awan button:nth-child(3n) { color: var(--hitam); } .awan button:nth-child(3n+1) { color: #8a6a00; } .awan button:hover { text-decoration: underline; }
+  @media (min-width: 1200px) { .daftar { grid-template-columns: 1fr 1fr; } }
+  footer .wrap { padding-right: 220px; }
+
+  @media (max-width: 1100px) { .jelajah-tema { grid-template-columns: 1fr; } .tema-daftar { border-right: 0; border-bottom: 2px solid var(--hitam); } .tema-kolom { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .hero { min-height: 0; } .lat-hero svg { width: 720px; margin: -360px 0 0 -360px; stroke: rgba(243,237,227,.2); } .lat-atas svg { width: 300px; margin-top: -150px; right: -80px; } .langkah { row-gap: 34px; }
+    .hero-angka #statistik { grid-template-columns: 1fr 1fr; } .hero-angka .stat:nth-child(3) { border-left: 0; padding-left: 0; } .hero-angka .stat:nth-child(n+3) { border-top: 2px solid rgba(243,237,227,.22); } .hero-angka .stat:nth-child(even) { padding-left: 18px; }
+    footer .wrap { padding-right: 20px; padding-bottom: 64px; }
+  }
+  @media (max-width: 560px) { .cari-kotak .btn { padding: 9px 12px; font-size: 16px; } .cari-kotak input { font-size: 16px; padding: 8px; } .tema-daftar button { padding: 9px 16px 14px; } .grafik { gap: 8px; } .pita .judul-hal { padding-right: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .lat-hero .batang-ip { animation: none; stroke-dasharray: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .lat-ip svg, .lat-ip .daun { animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- Emblem Ilmu Politik dalam bentuk vektor; dipakai berulang lewat <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="pohonIP" pathLength="100" fill-rule="evenodd" d="M314.2 0A314.2 314.2 0 1 0 -314.2 0A314.2 314.2 0 1 0 314.2 0ZM-290.8 -92.3C-293.8 -80.5 -297.7 -68.5 -299.8 -56.9C-302.0 -45.2 -303.1 -34.2 -303.9 -22.3C-304.7 -10.4 -305.3 2.3 -304.7 14.5C-304.1 26.6 -301.8 38.6 -300.3 50.6C-288.2 49.7 -276.0 48.1 -263.8 47.9C-251.6 47.7 -239.5 47.9 -227.1 49.5C-214.7 51.0 -201.5 54.1 -189.4 57.4C-177.3 60.6 -166.3 65.9 -154.5 68.8C-142.7 71.8 -130.6 74.4 -118.5 75.2C-106.4 76.1 -93.5 76.6 -81.8 74.2C-70.1 71.8 -57.0 68.1 -48.2 60.8C-39.3 53.5 -33.3 41.3 -28.5 30.2C-23.8 19.2 -20.0 6.9 -19.6 -5.2C-19.1 -17.4 -21.0 -31.5 -25.8 -42.5C-30.7 -53.5 -40.0 -62.6 -48.6 -71.2C-57.2 -79.8 -66.8 -87.9 -77.2 -94.1C-87.5 -100.2 -99.3 -104.8 -110.9 -108.3C-122.6 -111.8 -134.6 -113.5 -147.0 -115.3C-159.4 -117.1 -172.9 -119.1 -185.4 -119.2C-197.9 -119.3 -209.9 -118.2 -221.9 -115.9C-233.8 -113.7 -245.6 -109.8 -257.1 -105.9C-268.6 -101.9 -279.6 -96.8 -290.8 -92.3ZM290.8 -92.3C293.8 -80.5 297.7 -68.5 299.8 -56.9C302.0 -45.2 303.1 -34.2 303.9 -22.3C304.7 -10.4 305.3 2.3 304.7 14.5C304.1 26.6 301.8 38.6 300.3 50.6C288.2 49.7 276.0 48.1 263.8 47.9C251.6 47.7 239.5 47.9 227.1 49.5C214.7 51.0 201.5 54.1 189.4 57.4C177.3 60.6 166.3 65.9 154.5 68.8C142.7 71.8 130.6 74.4 118.5 75.2C106.4 76.1 93.5 76.6 81.8 74.2C70.1 71.8 57.0 68.1 48.2 60.8C39.3 53.5 33.3 41.3 28.5 30.2C23.8 19.2 20.0 6.9 19.6 -5.2C19.1 -17.4 21.0 -31.5 25.8 -42.5C30.7 -53.5 40.0 -62.6 48.6 -71.2C57.2 -79.8 66.8 -87.9 77.2 -94.1C87.5 -100.2 99.3 -104.8 110.9 -108.3C122.6 -111.8 134.6 -113.5 147.0 -115.3C159.4 -117.1 172.9 -119.1 185.4 -119.2C197.9 -119.3 209.9 -118.2 221.9 -115.9C233.8 -113.7 245.6 -109.8 257.1 -105.9C268.6 -101.9 279.6 -96.8 290.8 -92.3ZM-15.5 -57.2C-14.4 -68.9 -12.9 -80.6 -12.2 -92.2C-11.5 -103.7 -11.5 -114.7 -11.2 -126.4C-10.9 -138.0 -10.8 -150.4 -10.6 -162.1C-10.4 -173.7 -10.4 -184.6 -10.2 -196.3C-10.0 -208.0 -9.9 -220.4 -9.7 -232.0C-9.6 -243.7 -9.4 -254.6 -9.3 -266.2C-9.2 -277.9 -9.2 -289.9 -9.2 -301.8C-22.3 -301.4 -35.5 -302.4 -48.6 -300.8C-61.7 -299.1 -75.0 -295.7 -87.7 -291.8C-100.4 -287.8 -112.4 -282.0 -124.8 -277.2C-124.8 -264.8 -125.9 -252.4 -124.9 -240.2C-123.8 -227.9 -121.4 -215.6 -118.5 -203.6C-115.7 -191.6 -112.1 -179.4 -108.0 -168.1C-103.9 -156.7 -100.6 -145.2 -93.9 -135.3C-87.3 -125.5 -77.1 -117.4 -68.0 -109.0C-59.0 -100.6 -48.6 -93.5 -39.8 -84.9C-31.1 -76.2 -23.6 -66.4 -15.5 -57.2ZM15.5 -57.2C14.4 -68.9 12.9 -80.6 12.2 -92.2C11.5 -103.7 11.5 -114.7 11.2 -126.4C10.9 -138.0 10.8 -150.4 10.6 -162.1C10.4 -173.7 10.4 -184.6 10.2 -196.3C10.0 -208.0 9.9 -220.4 9.7 -232.0C9.6 -243.7 9.4 -254.6 9.3 -266.2C9.2 -277.9 9.2 -289.9 9.2 -301.8C22.3 -301.4 35.5 -302.4 48.6 -300.8C61.7 -299.1 75.0 -295.7 87.7 -291.8C100.4 -287.8 112.4 -282.0 124.8 -277.2C124.8 -264.8 125.9 -252.4 124.9 -240.2C123.8 -227.9 121.4 -215.6 118.5 -203.6C115.7 -191.6 112.1 -179.4 108.0 -168.1C103.9 -156.7 100.6 -145.2 93.9 -135.3C87.3 -125.5 77.1 -117.4 68.0 -109.0C59.0 -100.6 48.6 -93.5 39.8 -84.9C31.1 -76.2 23.6 -66.4 15.5 -57.2ZM28.9 304.3C32.9 291.9 38.1 279.9 40.7 267.1C43.3 254.2 44.1 240.9 44.7 227.5C45.4 214.0 45.6 199.7 44.6 186.3C43.6 172.8 42.3 159.6 38.8 146.9C35.2 134.2 30.0 121.5 23.4 110.2C16.9 98.9 7.3 89.5 -0.7 79.2C-8.7 89.7 -18.0 99.3 -24.6 110.7C-31.1 122.1 -36.5 134.7 -39.8 147.4C-43.1 160.1 -43.6 173.7 -44.6 187.0C-45.6 200.2 -46.4 213.6 -45.9 226.8C-45.4 240.0 -44.2 253.5 -41.7 266.4C-39.2 279.4 -34.6 291.8 -31.0 304.6C-21.2 305.2 -11.7 306.5 -1.7 306.5C8.3 306.5 18.7 305.1 28.9 304.3ZM-108.9 -126.3C-113.0 -137.6 -117.4 -148.8 -121.3 -160.3C-125.2 -171.8 -129.2 -183.8 -132.4 -195.5C-135.5 -207.1 -138.4 -218.2 -140.4 -230.0C-142.3 -241.8 -142.9 -254.3 -144.2 -266.5C-154.4 -261.0 -165.2 -256.5 -174.8 -250.2C-184.4 -244.0 -193.1 -236.7 -201.8 -229.0C-210.5 -221.3 -219.2 -212.7 -227.1 -203.9C-235.0 -195.1 -242.5 -185.6 -249.2 -176.1C-256.0 -166.6 -262.1 -157.2 -267.5 -147.0C-272.8 -136.9 -276.8 -125.8 -281.4 -115.2C-270.4 -119.1 -259.7 -123.9 -248.4 -126.8C-237.0 -129.7 -224.9 -131.6 -213.4 -132.8C-201.8 -134.0 -190.7 -134.0 -179.0 -133.8C-167.4 -133.6 -155.2 -132.7 -143.5 -131.4C-131.8 -130.2 -120.4 -128.0 -108.9 -126.3ZM108.9 -126.3C113.0 -137.6 117.4 -148.8 121.3 -160.3C125.2 -171.8 129.2 -183.8 132.4 -195.5C135.5 -207.1 138.4 -218.2 140.4 -230.0C142.3 -241.8 142.9 -254.3 144.2 -266.5C154.4 -261.0 165.2 -256.5 174.8 -250.2C184.4 -244.0 193.1 -236.7 201.8 -229.0C210.5 -221.3 219.2 -212.7 227.1 -203.9C235.0 -195.1 242.5 -185.6 249.2 -176.1C256.0 -166.6 262.1 -157.2 267.5 -147.0C272.8 -136.9 276.8 -125.8 281.4 -115.2C270.4 -119.1 259.7 -123.9 248.4 -126.8C237.0 -129.7 224.9 -131.6 213.4 -132.8C201.8 -134.0 190.7 -134.0 179.0 -133.8C167.4 -133.6 155.2 -132.7 143.5 -131.4C131.8 -130.2 120.4 -128.0 108.9 -126.3ZM-140.3 271.4C-136.3 259.1 -130.1 247.4 -128.4 234.5C-126.7 221.7 -127.8 207.1 -130.1 194.3C-132.4 181.5 -138.3 170.1 -142.4 158.0C-148.9 166.3 -156.1 174.0 -161.9 182.8C-167.7 191.5 -173.0 200.8 -177.2 210.5C-181.3 220.2 -183.6 230.9 -186.8 241.1C-179.6 246.8 -173.0 253.2 -165.2 258.3C-157.5 263.3 -148.6 267.0 -140.3 271.4ZM140.3 271.4C136.3 259.1 130.1 247.4 128.4 234.5C126.7 221.7 127.8 207.1 130.1 194.3C132.4 181.5 138.3 170.1 142.4 158.0C148.9 166.3 156.1 174.0 161.9 182.8C167.7 191.5 173.0 200.8 177.2 210.5C181.3 220.2 183.6 230.9 186.8 241.1C179.6 246.8 173.0 253.2 165.2 258.3C157.5 263.3 148.6 267.0 140.3 271.4ZM-80.1 90.9C-91.8 91.1 -103.4 91.2 -115.1 91.4C-126.8 91.7 -138.5 91.6 -150.4 92.3C-162.2 93.0 -175.0 92.8 -186.4 95.5C-197.8 98.2 -208.6 103.3 -218.9 108.6C-229.3 114.0 -241.1 119.7 -248.5 127.6C-255.9 135.5 -258.5 146.5 -263.4 156.0C-251.9 150.2 -240.7 143.8 -228.7 138.7C-216.8 133.7 -204.5 129.3 -191.8 125.7C-179.2 122.0 -165.6 119.7 -152.7 116.9C-139.8 114.1 -126.6 113.0 -114.5 108.7C-102.4 104.4 -91.6 96.8 -80.1 90.9ZM80.1 90.9C91.8 91.1 103.4 91.2 115.1 91.4C126.8 91.7 138.5 91.6 150.4 92.3C162.2 93.0 175.0 92.8 186.4 95.5C197.8 98.2 208.6 103.3 218.9 108.6C229.3 114.0 241.1 119.7 248.5 127.6C255.9 135.5 258.5 146.5 263.4 156.0C251.9 150.2 240.7 143.8 228.7 138.7C216.8 133.7 204.5 129.3 191.8 125.7C179.2 122.0 165.6 119.7 152.7 116.9C139.8 114.1 126.6 113.0 114.5 108.7C102.4 104.4 91.6 96.8 80.1 90.9ZM-38.4 83.9C-48.5 90.9 -58.5 98.2 -68.7 104.8C-79.0 111.5 -89.7 116.9 -99.9 123.7C-110.0 130.4 -119.6 138.1 -129.4 145.4C-125.2 154.9 -119.8 164.1 -116.7 174.0C-113.6 184.0 -112.7 194.7 -110.8 205.0C-103.8 195.2 -97.0 185.3 -89.8 175.8C-82.6 166.3 -74.5 157.5 -67.7 147.8C-61.0 138.1 -54.1 128.3 -49.3 117.6C-44.4 107.0 -42.0 95.1 -38.4 83.9ZM38.4 83.9C48.5 90.9 58.5 98.2 68.7 104.8C79.0 111.5 89.7 116.9 99.9 123.7C110.0 130.4 119.6 138.1 129.4 145.4C125.2 154.9 119.8 164.1 116.7 174.0C113.6 184.0 112.7 194.7 110.8 205.0C103.8 195.2 97.0 185.3 89.8 175.8C82.6 166.3 74.5 157.5 67.7 147.8C61.0 138.1 54.1 128.3 49.3 117.6C44.4 107.0 42.0 95.1 38.4 83.9ZM-145.3 132.4C-155.5 134.2 -165.8 135.3 -175.9 137.9C-185.9 140.4 -195.7 144.4 -205.6 147.7C-207.7 158.2 -208.8 168.8 -211.8 179.1C-214.9 189.3 -219.9 199.1 -224.0 209.1C-217.2 215.4 -210.3 221.6 -203.4 227.9C-197.9 216.8 -192.8 205.5 -186.8 194.5C-180.8 183.5 -174.3 172.4 -167.3 162.0C-160.4 151.7 -152.7 142.3 -145.3 132.4ZM145.3 132.4C155.5 134.2 165.8 135.3 175.9 137.9C185.9 140.4 195.7 144.4 205.6 147.7C207.7 158.2 208.8 168.8 211.8 179.1C214.9 189.3 219.9 199.1 224.0 209.1C217.2 215.4 210.3 221.6 203.4 227.9C197.9 216.8 192.8 205.5 186.8 194.5C180.8 183.5 174.3 172.4 167.3 162.0C160.4 151.7 152.7 142.3 145.3 132.4ZM-62.3 170.8C-71.7 181.8 -82.8 191.6 -90.4 203.7C-98.0 215.7 -103.2 229.8 -108.0 242.9C-112.8 256.0 -115.4 269.1 -119.0 282.2C-111.4 276.1 -103.5 271.5 -96.2 263.7C-89.0 255.8 -81.0 245.0 -75.4 235.2C-69.7 225.3 -64.4 215.6 -62.3 204.9C-60.1 194.1 -62.3 182.2 -62.3 170.8ZM62.3 170.8C71.7 181.8 82.8 191.6 90.4 203.7C98.0 215.7 103.2 229.8 108.0 242.9C112.8 256.0 115.4 269.1 119.0 282.2C111.4 276.1 103.5 271.5 96.2 263.7C89.0 255.8 81.0 245.0 75.4 235.2C69.7 225.3 64.4 215.6 62.3 204.9C60.1 194.1 62.3 182.2 62.3 170.8ZM-183.9 76.5C-193.1 73.6 -202.0 69.8 -211.6 67.9C-221.2 66.0 -231.4 66.0 -241.3 65.0C-248.3 75.6 -256.2 86.2 -262.2 96.8C-268.2 107.5 -272.3 118.3 -277.3 129.0C-268.1 122.1 -259.6 114.8 -249.7 108.3C-239.8 101.8 -229.0 95.5 -218.0 90.2C-207.1 84.9 -195.3 81.1 -183.9 76.5ZM183.9 76.5C193.1 73.6 202.0 69.8 211.6 67.9C221.2 66.0 231.4 66.0 241.3 65.0C248.3 75.6 256.2 86.2 262.2 96.8C268.2 107.5 272.3 118.3 277.3 129.0C268.1 122.1 259.6 114.8 249.7 108.3C239.8 101.8 229.0 95.5 218.0 90.2C207.1 84.9 195.3 81.1 183.9 76.5ZM-50.8 300.6C-52.5 291.6 -54.0 282.7 -56.0 273.7C-57.9 264.7 -60.4 255.5 -62.6 246.4C-72.0 260.9 -81.4 275.5 -90.9 290.0C-77.5 293.5 -64.2 297.0 -50.8 300.6ZM50.8 300.6C52.5 291.6 54.0 282.7 56.0 273.7C57.9 264.7 60.4 255.5 62.6 246.4C72.0 260.9 81.4 275.5 90.9 290.0C77.5 293.5 64.2 297.0 50.8 300.6ZM-262.2 65.2C-273.1 66.7 -284.1 68.2 -295.0 69.7C-292.3 79.9 -289.7 90.0 -287.0 100.1C-278.7 88.5 -270.5 76.8 -262.2 65.2ZM262.2 65.2C273.1 66.7 284.1 68.2 295.0 69.7C292.3 79.9 289.7 90.0 287.0 100.1C278.7 88.5 270.5 76.8 262.2 65.2ZM-225.7 156.2C-233.9 161.7 -242.0 167.3 -250.2 172.8C-245.4 179.5 -240.7 186.2 -236.0 192.9C-232.6 180.7 -229.1 168.5 -225.7 156.2ZM225.7 156.2C233.9 161.7 242.0 167.3 250.2 172.8C245.4 179.5 240.7 186.2 236.0 192.9C232.6 180.7 229.1 168.5 225.7 156.2Z"/><path id="daun0" d="M-240.1 -72.6C-227.4 -77.2 -214.9 -82.4 -201.9 -86.5C-189.0 -90.6 -175.7 -96.0 -162.4 -97.2C-149.1 -98.5 -135.0 -96.9 -121.9 -93.8C-108.9 -90.7 -95.8 -84.8 -84.0 -78.4C-72.1 -72.1 -61.8 -63.1 -50.7 -55.4C-63.0 -49.9 -74.6 -42.8 -87.4 -38.8C-100.3 -34.7 -114.1 -31.9 -127.6 -31.1C-141.0 -30.4 -155.3 -30.7 -168.2 -34.3C-181.1 -37.8 -193.1 -45.8 -205.0 -52.2C-217.0 -58.6 -228.4 -65.8 -240.1 -72.6Z"/><path id="daun1" d="M240.1 -72.6C227.4 -77.2 214.9 -82.4 201.9 -86.5C189.0 -90.6 175.7 -96.0 162.4 -97.2C149.1 -98.5 135.0 -96.9 121.9 -93.8C108.9 -90.7 95.8 -84.8 84.0 -78.4C72.1 -72.1 61.8 -63.1 50.7 -55.4C63.0 -49.9 74.6 -42.8 87.4 -38.8C100.3 -34.7 114.1 -31.9 127.6 -31.1C141.0 -30.4 155.3 -30.7 168.2 -34.3C181.1 -37.8 193.1 -45.8 205.0 -52.2C217.0 -58.6 228.4 -65.8 240.1 -72.6Z"/><path id="daun2" d="M-33.1 -97.3C-41.9 -105.5 -51.7 -112.7 -59.5 -121.9C-67.4 -131.0 -74.9 -141.4 -80.1 -152.2C-85.3 -163.0 -89.3 -175.0 -90.9 -186.9C-92.5 -198.8 -90.8 -211.5 -89.6 -223.6C-88.4 -235.6 -85.8 -247.5 -83.8 -259.4C-75.7 -250.7 -67.0 -242.5 -59.3 -233.2C-51.5 -224.0 -42.8 -214.5 -37.3 -203.8C-31.7 -193.2 -27.8 -181.2 -25.9 -169.3C-24.0 -157.4 -24.7 -144.7 -25.9 -132.7C-27.1 -120.7 -30.7 -109.1 -33.1 -97.3Z"/><path id="daun3" d="M33.1 -97.3C41.9 -105.5 51.7 -112.7 59.5 -121.9C67.4 -131.0 74.9 -141.4 80.1 -152.2C85.3 -163.0 89.3 -175.0 90.9 -186.9C92.5 -198.8 90.8 -211.5 89.6 -223.6C88.4 -235.6 85.8 -247.5 83.8 -259.4C75.7 -250.7 67.0 -242.5 59.3 -233.2C51.5 -224.0 42.8 -214.5 37.3 -203.8C31.7 -193.2 27.8 -181.2 25.9 -169.3C24.0 -157.4 24.7 -144.7 25.9 -132.7C27.1 -120.7 30.7 -109.1 33.1 -97.3Z"/><path id="daun4" d="M-138.4 32.2C-130.6 20.1 -124.8 5.9 -115.0 -4.1C-105.2 -14.1 -92.5 -22.9 -79.5 -27.7C-66.6 -32.4 -51.3 -31.0 -37.1 -32.7C-44.7 -20.6 -49.9 -6.1 -59.7 3.8C-69.5 13.6 -82.9 21.6 -96.0 26.4C-109.1 31.1 -124.3 30.3 -138.4 32.2Z"/><path id="daun5" d="M138.4 32.2C130.6 20.1 124.8 5.9 115.0 -4.1C105.2 -14.1 92.5 -22.9 79.5 -27.7C66.6 -32.4 51.3 -31.0 37.1 -32.7C44.7 -20.6 49.9 -6.1 59.7 3.8C69.5 13.6 82.9 21.6 96.0 26.4C109.1 31.1 124.3 30.3 138.4 32.2Z"/><path id="daun6" d="M-218.7 21.3C-210.7 12.5 -204.1 2.0 -194.8 -4.9C-185.5 -11.8 -174.1 -17.7 -162.9 -19.9C-151.7 -22.1 -139.4 -18.7 -127.6 -18.1C-135.3 -9.2 -141.3 1.9 -150.6 8.5C-159.8 15.1 -171.8 19.5 -183.2 21.6C-194.5 23.7 -206.8 21.4 -218.7 21.3Z"/><path id="daun7" d="M218.7 21.3C210.7 12.5 204.1 2.0 194.8 -4.9C185.5 -11.8 174.1 -17.7 162.9 -19.9C151.7 -22.1 139.4 -18.7 127.6 -18.1C135.3 -9.2 141.3 1.9 150.6 8.5C159.8 15.1 171.8 19.5 183.2 21.6C194.5 23.7 206.8 21.4 218.7 21.3Z"/><path id="daun8" d="M-208.3 -195.1C-196.7 -193.5 -184.3 -194.2 -173.6 -190.2C-162.9 -186.3 -152.0 -179.6 -144.0 -171.6C-136.0 -163.5 -131.8 -151.6 -125.7 -141.7C-137.2 -143.1 -149.6 -141.9 -160.1 -145.9C-170.7 -149.9 -181.2 -157.4 -189.2 -165.5C-197.2 -173.7 -201.9 -185.2 -208.3 -195.1Z"/><path id="daun9" d="M208.3 -195.1C196.7 -193.5 184.3 -194.2 173.6 -190.2C162.9 -186.3 152.0 -179.6 144.0 -171.6C136.0 -163.5 131.8 -151.6 125.7 -141.7C137.2 -143.1 149.6 -141.9 160.1 -145.9C170.7 -149.9 181.2 -157.4 189.2 -165.5C197.2 -173.7 201.9 -185.2 208.3 -195.1Z"/><path id="daun10" d="M-25.7 -215.3C-33.1 -226.1 -45.1 -235.7 -48.0 -247.7C-50.8 -259.6 -44.6 -273.8 -42.9 -286.9C-35.4 -276.1 -23.4 -266.4 -20.5 -254.4C-17.7 -242.5 -24.0 -228.3 -25.7 -215.3Z"/><path id="daun11" d="M25.7 -215.3C33.1 -226.1 45.1 -235.7 48.0 -247.7C50.8 -259.6 44.6 -273.8 42.9 -286.9C35.4 -276.1 23.4 -266.4 20.5 -254.4C17.7 -242.5 24.0 -228.3 25.7 -215.3Z"/></defs></svg>
+<header>
+  <div class="wrap bar">
+    <a class="merek" href="#" onclick="buka('beranda');return false" aria-label="Beranda Cek Judul Skripsi">
+      <img class="logo-uin" id="logoUin" alt="Logo UIN Sunan Gunung Djati Bandung">
+      <span class="pemisah" aria-hidden="true"></span>
+      <img class="logo-prodi" id="logoProdi" alt="Program Studi Ilmu Politik FISIP UIN Sunan Gunung Djati Bandung">
+    </a>
+    <button class="menu-hp" onclick="document.getElementById('nav').classList.toggle('buka')" aria-label="Buka menu">MENU</button>
+    <nav class="nav" id="nav">
+      <button data-hal="beranda" class="aktif">Beranda</button>
+      <button data-hal="tema">Tema Penelitian</button>
+      <button data-hal="jelajah">Jelajah Judul</button>
+      <button data-hal="verifikasi">Verifikasi Dokumen</button>
+      <button data-hal="aturan">Aturan</button>
+      <button data-hal="panduan">Q&amp;A</button>
+      <a class="btn btn-kuning btn-kecil masuk-mhs" target="_top" style="margin-left:6px;white-space:nowrap;align-self:center">Masuk Mahasiswa</a>
+    </nav>
+  </div>
+</header>
+
+<!-- BERANDA -->
+<section class="hal aktif" id="hal-beranda">
+  <div class="hero" id="hero">
+    <div class="lat-ip lat-hero" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div>
+    <div class="wrap hero-isi">
+      <span class="chip-hitam">Belajar · Bersuara · Bergerak</span>
+      <h1>Cek Judul <span>Skripsi</span> Kamu!</h1>
+      <p>Cari dulu apakah topikmu sudah pernah diteliti. Setelah itu masuk ke akunmu untuk mengecek judul, mengajukannya kepada petugas, dan mengunduh dokumen resmi ber-QR.</p>
+      <form class="cari-hero" id="cariHero" role="search" autocomplete="off">
+        <label for="hKata">Cari di database judul skripsi Ilmu Politik</label>
+        <div class="cari-kotak">
+          <input id="hKata" type="search" maxlength="200" placeholder="Contoh: partisipasi pemilih">
+          <button class="btn btn-marun" type="submit">Cari judul</button>
+          <div class="cari-hasil" id="hHasil" aria-live="polite" hidden></div>
+        </div>
+        <div class="kata-hero" id="hKunci"></div>
+      </form>
+      <div class="cta">
+        <a class="btn btn-kuning masuk-mhs" target="_top">Masuk Akun Mahasiswa</a>
+        <button class="btn btn-krem" onclick="buka('verifikasi')">Verifikasi Dokumen</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-angka"><div class="wrap" id="statistik">
+    <div class="stat"><div class="angka" id="sTotal">–</div><div class="ket">Judul Ilmu Politik di database</div></div>
+    <div class="stat"><div class="angka" id="sIp">–</div><div class="ket" id="sIpKet">Judul tahun ini</div></div>
+    <div class="stat"><div class="angka" id="sSetuju">–</div><div class="ket">Judul disetujui</div></div>
+    <div class="stat"><div class="angka" id="sCek">–</div><div class="ket">Pengecekan dilakukan</div></div>
+  </div></div>
+  <main class="wrap">
+    <div class="judul-hal"><h2>Tema Terpopuler</h2><span class="sub">Pilih tema untuk melihat tren lima tahun dan contoh judulnya</span></div>
+    <div id="temaRingkas" class="jelajah-tema"><div class="kosong">Memuat infografis…</div></div>
+    <div class="judul-hal judul-alur"><h2>Alur Pengajuan Judul</h2><span class="sub">Semua dilakukan dari akun mahasiswa</span></div>
+    <div class="langkah">
+      <div><b>Masuk Akun</b><span>NIM, nama lengkap, dan PIN 6 digit yang dibuat saat pertama kali masuk.</span></div>
+      <div><b>Cek Judul</b><span>Sistem merapikan format judul dan membandingkannya dengan database judul skripsi.</span></div>
+      <div><b>Ajukan ke Petugas</b><span>Judul berstatus DITERIMA diajukan untuk diverifikasi petugas pengecekan judul.</span></div>
+      <div><b>Unduh Dokumen</b><span>Setelah disetujui, Lembar Keterangan Cek Judul terbit lengkap dengan tanda tangan dan QR keaslian.</span></div>
+    </div>
+  </main>
+</section>
+
+<!-- TEMA PENELITIAN -->
+<section class="hal" id="hal-tema">
+  <div class="pita"><div class="lat-ip lat-atas" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div><div class="wrap"><div class="judul-hal"><h2>Tema Penelitian Mahasiswa</h2><span class="sub" id="temaSub">Dihitung dari database judul skripsi Ilmu Politik</span></div></div></div>
+  <main class="wrap">
+    <div class="grid-4" id="temaStat"></div>
+    <div class="grid-2" style="margin-top:22px;align-items:start">
+      <div class="kartu"><h3 class="ttl">Tema paling banyak diteliti</h3><div class="ket" style="margin-bottom:10px">Satu judul bisa masuk lebih dari satu tema. Klik tema untuk melihat contoh judul terbaru.</div><div id="temaBar"></div></div>
+      <div>
+        <div class="kartu"><h3 class="ttl">Tren 5 tahun terakhir</h3><div id="temaTren"></div></div>
+        <div class="kartu" style="margin-top:18px"><h3 class="ttl">Kata kunci terpopuler</h3><div id="temaKata" class="awan"></div></div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:22px;align-items:start">
+      <div class="kartu"><h3 class="ttl">Pola awal judul</h3><div class="ket" style="margin-bottom:10px">Kata pertama judul — menggambarkan jenis kajian yang sering dipilih.</div><div id="temaPola"></div></div>
+      <div class="kartu"><h3 class="ttl">Lokasi penelitian terbanyak</h3><div class="ket" style="margin-bottom:10px">Kabupaten/kota yang paling sering menjadi lokasi penelitian.</div><div id="temaLokasi"></div></div>
+    </div>
+    <div class="petunjuk-tema">💡 <b>Tips:</b> tema yang sudah banyak diteliti tetap boleh dipilih, asalkan <b>variabel</b> dan/atau <b>lokasi</b> penelitianmu berbeda. Gunakan menu <b>Jelajah Judul</b> untuk melihat judul-judul yang sudah ada sebelum mengajukan.</div>
+  </main>
+</section>
+
+<!-- ATURAN -->
+<section class="hal" id="hal-aturan">
+  <div class="pita"><div class="lat-ip lat-atas" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div><div class="wrap"><div class="judul-hal"><h2>Aturan Pengecekan Judul</h2><span class="sub">Ketentuan Program Studi Ilmu Politik</span></div></div></div>
+  <main class="wrap">
+    <div class="grid-2" style="align-items:start">
+      <div class="kartu">
+        <h3 class="ttl">Ketentuan judul</h3>
+        <ol class="aturan-list">
+          <li>Judul <b>ditolak</b> bila sudah ada judul lain dengan <b>variabel penelitian yang sama</b> dan <b>lokasi penelitian yang sama</b>, atau judulnya hampir identik.</li>
+          <li>Judul dengan variabel sama tetapi <b>lokasi berbeda</b> (atau sebaliknya) dapat diterima.</li>
+          <li>Judul yang sudah tercatat atas NIM sendiri di database tidak dapat diajukan ulang sebagai judul baru.</li>
+          <li>Format penulisan: <b>JUDUL UTAMA HURUF KAPITAL</b>, subjudul setelah titik dua atau “(Studi Kasus …)” ditulis Huruf Awal Kapital; kata tugas (di, ke, dari, dan, yang, untuk) huruf kecil. Sistem merapikan otomatis.</li>
+          <li>Judul minimal 5 kata dan menyebutkan fokus/variabel serta lokasi penelitian.</li>
+        </ol>
+      </div>
+      <div class="kartu">
+        <h3 class="ttl">Pengajuan &amp; persetujuan</h3>
+        <ol class="aturan-list">
+          <li>Pengecekan dan pengajuan dilakukan dari <b>akun mahasiswa</b> (NIM + nama + PIN). Akun hanya untuk mahasiswa Ilmu Politik yang terdaftar.</li>
+          <li>Hanya judul berstatus <b>DITERIMA</b> oleh sistem yang dapat diajukan kepada petugas. Satu mahasiswa hanya boleh memiliki satu ajuan yang menunggu.</li>
+          <li>Petugas memeriksa ulang dan <b>menyetujui</b> atau <b>mengembalikan</b> ajuan dengan catatan perbaikan.</li>
+          <li>Setelah judul pertama disetujui, judul dapat diganti paling banyak <b><span class="maks">2</span> kali</b>. Ajuan yang dikembalikan tidak mengurangi jatah.</li>
+          <li>Dokumen resmi memakai judul terakhir yang disetujui, bertanda tangan petugas dan berkode QR. Dokumen lama otomatis <b>TIDAK BERLAKU</b> bila judul diganti.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- JELAJAH -->
+<section class="hal" id="hal-jelajah">
+  <div class="pita"><div class="lat-ip lat-atas" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div><div class="wrap"><div class="judul-hal"><h2>Jelajah Judul</h2><span class="sub">Cari inspirasi &amp; hindari judul yang sudah ada</span></div></div></div>
+  <main class="wrap">
+    <div class="kartu">
+      <div class="cari">
+        <input id="jKata" placeholder="Ketik kata kunci, mis. partisipasi politik pemilih pemula">
+        <select id="jTahun"><option>Semua</option></select>
+      </div>
+      <div class="bantu">Menampilkan maksimal 60 judul. Hanya judul skripsi Prodi Ilmu Politik. Data pribadi mahasiswa tidak ditampilkan di sini.</div>
+    </div>
+    <div class="daftar" id="jHasil"></div>
+  </main>
+</section>
+
+<!-- VERIFIKASI -->
+<section class="hal" id="hal-verifikasi">
+  <div class="pita"><div class="lat-ip lat-atas" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div><div class="wrap"><div class="judul-hal"><h2>Verifikasi Dokumen</h2><span class="sub">Periksa keaslian Lembar Keterangan Cek Judul</span></div></div></div>
+  <main class="wrap">
+    <div class="grid-2">
+      <div>
+        <div class="kartu">
+          <label for="vKode">Kode Verifikasi</label>
+          <div class="cari" style="grid-template-columns:1fr auto">
+            <input id="vKode" placeholder="IPOL-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;font-family:monospace;font-size:18px;letter-spacing:1px">
+            <button class="btn btn-marun" onclick="verifikasi()">Periksa</button>
+          </div>
+          <div class="bantu">Kode tercetak di bagian bawah dokumen, di samping kode QR. Memindai QR dengan kamera HP akan membuka halaman ini secara otomatis.</div>
+        </div>
+        <div id="vHasil" style="margin-top:22px"></div>
+      </div>
+      <div class="kartu" style="background:var(--hitam);color:var(--krem);box-shadow:6px 6px 0 var(--marun)">
+        <h3 style="font-size:22px;text-transform:uppercase;color:var(--kuning)">Cara memeriksa</h3>
+        <ol class="aturan" style="margin-top:10px">
+          <li>Pindai QR pada dokumen atau ketik kode verifikasinya.</li>
+          <li>Pastikan status <b>BERLAKU</b>.</li>
+          <li><b>Cocokkan</b> nomor dokumen, nama, NIM, judul, tanggal, dan kode integritas dengan yang tertulis di kertas.</li>
+          <li>Bila ada yang berbeda, status tidak berlaku, atau kode tidak ditemukan, dokumen <b>tidak sah</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- PANDUAN -->
+<section class="hal" id="hal-panduan">
+  <div class="pita"><div class="lat-ip lat-atas" aria-hidden="true"><svg viewBox="-320 -320 640 640" focusable="false"><use class="batang-ip" href="#pohonIP"/><use href="#daun0" class="daun kiri" style="transform-origin:-51px -54px;animation-delay:-0.0s"/><use href="#daun1" class="daun" style="transform-origin:51px -54px;animation-delay:-1.7s"/><use href="#daun2" class="daun kiri" style="transform-origin:-33px -97px;animation-delay:-3.4s"/><use href="#daun3" class="daun" style="transform-origin:33px -97px;animation-delay:-5.1s"/><use href="#daun4" class="daun kiri" style="transform-origin:-38px -29px;animation-delay:-6.8s"/><use href="#daun5" class="daun" style="transform-origin:38px -29px;animation-delay:-8.5s"/><use href="#daun6" class="daun kiri" style="transform-origin:-127px -17px;animation-delay:-1.2s"/><use href="#daun7" class="daun" style="transform-origin:127px -17px;animation-delay:-2.9s"/><use href="#daun8" class="daun kiri" style="transform-origin:-126px -141px;animation-delay:-4.6s"/><use href="#daun9" class="daun" style="transform-origin:126px -141px;animation-delay:-6.3s"/><use href="#daun10" class="daun kiri" style="transform-origin:-26px -215px;animation-delay:-8.0s"/><use href="#daun11" class="daun" style="transform-origin:26px -215px;animation-delay:-0.7s"/></svg></div><div class="wrap"><div class="judul-hal"><h2>Tanya Jawab &amp; Bantuan</h2></div></div></div>
+  <main class="wrap">
+    <div class="grid-2">
+      <div>
+        <details open><summary>Bagaimana cara masuk akun mahasiswa?</summary><p>Klik <b>Masuk Mahasiswa</b>, isi NIM dan nama lengkap sesuai data akademik. Saat pertama kali masuk kamu diminta membuat <b>PIN 6 digit</b>. Simpan PIN baik-baik dan jangan berikan kepada orang lain.</p></details>
+        <details><summary>Saya lupa PIN / akun terkunci</summary><p>Hubungi petugas pengecekan judul atau call center prodi untuk <b>reset PIN</b>. Setelah direset, buat PIN baru saat masuk. Akun terkunci 15 menit bila PIN salah 5 kali.</p></details>
+        <details><summary>NIM saya tidak terdaftar</summary><p>Akun hanya tersedia untuk NIM yang tercatat di data Dosen Pembimbing Akademik (DPA) Prodi Ilmu Politik. Hubungi call center prodi bila NIM-mu belum terdaftar.</p></details>
+        <details><summary>Bagaimana memantau progres pengajuan?</summary><p>Menu <b>Progres</b> di akunmu menampilkan tahapan: judul diajukan → menunggu petugas → disetujui/dikembalikan → dokumen terbit, termasuk catatan petugas dan progres SK pembimbing skripsi.</p></details>
+        <details><summary>Ajuan saya dikembalikan petugas</summary><p>Baca catatan petugas, perbaiki judul, cek kembali, lalu ajukan lagi. Pengembalian tidak mengurangi jatah perbaikan judul.</p></details>
+        <details><summary>Kapan judul ditolak?</summary><p>Judul ditolak bila sistem menemukan judul lain di database dengan <b>variabel penelitian yang sama</b> dan <b>lokasi penelitian yang sama</b>, atau judul yang hampir identik. Sistem akan menampilkan judul asli beserta nama, NIM, dan tanggal pengajuannya.</p></details>
+        <details><summary>Judul saya ditolak, apa yang harus dilakukan?</summary><p>Ubah variabel/fokus penelitian atau lokasi penelitian, lalu periksa kembali dari akunmu. Pengecekan yang ditolak tidak mengurangi jatah perbaikan.</p></details>
+        <details><summary>Berapa kali saya boleh memperbaiki judul?</summary><p>Setelah judul pertama disetujui petugas, kamu dapat mengganti judul sebanyak <b><span class="maks">2</span> kali</b> (setiap judul baru yang disetujui dihitung satu kali perbaikan). Setelah itu judul terkunci; hubungi call center prodi bila perlu.</p></details>
+        <details><summary>Judul mana yang tercetak di dokumen?</summary><p>Selalu judul <b>terakhir yang diterima</b>, dengan tanggal sesuai tanggal judul tersebut diterima dan nomor dokumen berformat SUP-NNN/BLN/YY.</p></details>
+        <details><summary>Apa itu koreksi otomatis?</summary><p>Sistem memeriksa ejaan berdasarkan kosakata judul-judul skripsi di database, merapikan spasi dan tanda baca, serta format huruf: judul utama KAPITAL, subjudul setelah titik dua atau “Studi Kasus” ditulis Huruf Awal Kapital. Kamu bebas memakai atau mengabaikan saran.</p></details>
+        <details><summary>Mengapa NIM dan nama di hasil penolakan disamarkan?</summary><p>Untuk melindungi data mahasiswa lain, NIM ditampilkan sebagian (mis. 12380400**) dan nama disingkat. Data lengkap tercatat di prodi; hubungi call center bila perlu konfirmasi.</p></details>
+        <details><summary>Bagaimana memastikan dokumen cek judul asli?</summary><p>Setiap dokumen memiliki <b>kode QR dan kode verifikasi</b> unik. Pindai QR atau buka menu <b>Verifikasi Dokumen</b>, lalu cocokkan data yang tampil dengan dokumen fisik. Jika judul diperbaiki, dokumen lama otomatis berstatus <b>TIDAK BERLAKU</b>.</p></details>
+        <details><summary>Dokumen tidak terunduh?</summary><p>Unduh ulang dari menu <b>Dokumen</b> di akunmu, atau coba peramban lain (Chrome/Edge).</p></details>
+      </div>
+      <div>
+        <div class="cc">
+          <div style="font-family:'Barlow Condensed';text-transform:uppercase;font-weight:800;letter-spacing:1px">Call Center Prodi Ilmu Politik</div>
+          <div class="nomor" id="ccNomor">0811-2233-1804</div>
+          <div class="cta" style="margin-top:12px">
+            <a class="btn btn-kuning btn-kecil" id="ccWa" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-krem btn-kecil" id="ccTel">Telepon</a>
+          </div>
+          <p style="margin:16px 0 0;opacity:.9">Email: <a href="mailto:ipol@uinsgd.ac.id" style="color:var(--kuning)">ipol@uinsgd.ac.id</a><br>Jl. A.H. Nasution No. 105, Cibiru, Bandung</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:'Barlow Condensed';text-transform:uppercase;font-size:18px">Program Studi Ilmu Politik</b><br>FISIP UIN Sunan Gunung Djati Bandung</div>
+    <div>Call Center: <a id="ftWa" target="_blank" rel="noopener">0811-2233-1804</a> · <a href="https://ilmupolitik.uinsgd.ac.id/" target="_blank" rel="noopener">ilmupolitik.uinsgd.ac.id</a></div>
+  </div>
+</footer>
+
+<a class="wa" id="waMelayang" target="_blank" rel="noopener" aria-label="Hubungi call center prodi lewat WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.7-1.5-3.6-1.5-5.5 0-5.8 4.8-10.5 10.6-10.5s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span>Call Center</span>
+</a>
+
+<div class="muat" id="muat"><div><div class="putar"></div><span id="muatTeks">Memproses…</span></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+  var INFO = { maksPerbaikan: 2, callCenter: '0811-2233-1804' };
+  var KODE_AWAL = (new URLSearchParams(location.search).get('verifikasi') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20);
+  document.querySelectorAll('.masuk-mhs').forEach(function (a) { a.href = 'mahasiswa.html'; });
+  var hasilKoreksi = null, tKoreksi = null, tJelajah = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  $('logoUin').src = LOGO_UIN; $('logoProdi').src = LOGO_PRODI;
+  (function () { var l = document.createElement('link'); l.rel = 'icon'; l.href = LOGO_EMBLEM; document.head.appendChild(l); })();
+
+  // Navigasi
+  document.querySelectorAll('.nav button').forEach(function (b) { b.onclick = function () { buka(b.dataset.hal); }; });
+  function buka(h) {
+    document.querySelectorAll('.hal').forEach(function (s) { s.classList.toggle('aktif', s.id === 'hal-' + h); });
+    document.querySelectorAll('.nav button').forEach(function (b) { b.classList.toggle('aktif', b.dataset.hal === h); });
+    $('nav').classList.remove('buka');
+    window.scrollTo(0, 0);
+    if (h === 'jelajah' && !$('jHasil').children.length) jelajah();
+    if (h === 'tema') muatTema();
+  }
+  function muat(t) { $('muatTeks').textContent = t || 'Memproses…'; $('muat').classList.add('tampil'); }
+  function selesai() { $('muat').classList.remove('tampil'); }
+  function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('tampil'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('tampil'); }, 4500); }
+  function gagal(e) { selesai(); toast('⚠ ' + (e && e.message ? e.message : e)); }
+  function waLink(n) { var d = String(n).replace(/\D/g, '').replace(/^0/, '62'); return 'https://wa.me/' + d + '?text=' + encodeURIComponent('Halo Call Center Prodi Ilmu Politik, saya ingin bertanya tentang pengecekan judul skripsi.'); }
+  function aturCallCenter(n) {
+    ['ccWa', 'ftWa', 'waMelayang'].forEach(function (id) { $(id).href = waLink(n); });
+    $('ccTel').href = 'tel:' + String(n).replace(/\D/g, ''); $('ccNomor').textContent = n; $('ftWa').textContent = n;
+  }
+  aturCallCenter(INFO.callCenter);
+
+  // Data awal
+  google.script.run.withSuccessHandler(function (d) {
+    INFO = d;
+    var fmt = function (n) { return Number(n).toLocaleString('id-ID'); };
+    $('sTotal').textContent = fmt(d.totalJudul); $('sIp').textContent = fmt(d.judulTahunIni); $('sIpKet').textContent = 'Judul tahun ' + d.tahunIni;
+    $('sSetuju').textContent = fmt(d.disetujui); $('sCek').textContent = fmt(d.diperiksa);
+    document.querySelectorAll('.maks').forEach(function (e) { e.textContent = d.maksPerbaikan; });
+    aturCallCenter(d.callCenter);
+    $('jTahun').innerHTML = '<option>Semua</option>' + d.tahun.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
+  }).withFailureHandler(function () {}).apiInfo();
+
+  // Infografis tema penelitian
+  var TEMA = null;
+  function muatTema(cb) {
+    if (TEMA) { gambarTema(); return; }
+    google.script.run.withSuccessHandler(function (t) { TEMA = t; gambarTema(); }).withFailureHandler(function () {}).apiTema();
+  }
+  function gambarTema() {
+    var t = TEMA, maks = Math.max.apply(null, t.tema.map(function (x) { return x.total; }).concat([1]));
+    var fmt = function (n) { return Number(n).toLocaleString('id-ID'); };
+    gambarRingkas();
+    $('hKunci').innerHTML = t.kata.length ? '<span>Sering muncul:</span>' + t.kata.slice(0, 6).map(function (k) { return '<button type="button" data-kata="' + esc(k.nama) + '">' + esc(k.nama) + '</button>'; }).join('') : '';
+    $('temaSub').textContent = 'Dihitung dari ' + fmt(t.total) + ' judul skripsi Ilmu Politik · diperbarui ' + t.diperbarui;
+    var naik = t.tema.slice().sort(function (a, b) { return (b.perTahun[4] - b.perTahun[3]) - (a.perTahun[4] - a.perTahun[3]); })[0];
+    $('temaStat').innerHTML =
+      '<div class="stat"><div class="angka">' + fmt(t.total) + '</div><div class="ket">Judul dianalisis</div></div>' +
+      '<div class="stat"><div class="angka">' + t.tema.length + '</div><div class="ket">Tema kajian</div></div>' +
+      '<div class="stat"><div class="angka" style="font-size:22px;line-height:1.15">' + esc(t.tema[0].nama) + '</div><div class="ket">Tema terbanyak</div></div>' +
+      '<div class="stat"><div class="angka" style="font-size:22px;line-height:1.15">' + esc(naik.nama) + '</div><div class="ket">Naik paling tajam tahun ini</div></div>';
+    $('temaBar').innerHTML = t.tema.map(function (x, i) {
+      return '<details class="tema-item"><summary><span class="bar-nama">' + esc(x.nama) + '</span><span class="batang"><i style="width:' + Math.round(x.total / maks * 100) + '%"></i></span><b>' + fmt(x.total) + '</b></summary>' +
+        (x.contoh.length ? '<ul>' + x.contoh.map(function (j) { return '<li>' + esc(j) + '</li>'; }).join('') + '</ul>' : '<p class="ket">Belum ada contoh judul terbaru.</p>') + '</details>';
+    }).join('');
+    var mt = Math.max.apply(null, [].concat.apply([], t.tema.slice(0, 6).map(function (x) { return x.perTahun; })).concat([1]));
+    $('temaTren').innerHTML = '<table class="tren"><thead><tr><th>Tema</th>' + t.tahun.map(function (y) { return '<th>' + y + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      t.tema.slice(0, 6).map(function (x) {
+        return '<tr><td>' + esc(x.nama) + '</td>' + x.perTahun.map(function (n) { var a = n / mt; return '<td><span class="sel" style="background:rgba(165,29,54,' + (0.08 + a * 0.9).toFixed(2) + ');color:' + (a > 0.5 ? '#fff' : '#070606') + '">' + n + '</span></td>'; }).join('') + '</tr>';
+      }).join('') + '<tr class="jml"><td>Total judul</td>' + t.perTahun.map(function (n) { return '<td><b>' + n + '</b></td>'; }).join('') + '</tr></tbody></table>';
+    var km = t.kata.length ? t.kata[0].jumlah : 1;
+    $('temaKata').innerHTML = t.kata.map(function (k) { var u = 13 + Math.round(k.jumlah / km * 15); return '<button type="button" data-kata="' + esc(k.nama) + '" style="font-size:' + u + 'px" title="' + k.jumlah + ' judul, klik untuk mencari">' + esc(k.nama) + '</button>'; }).join(' ');
+    var bar = function (arr) { var m = arr.length ? arr[0].jumlah : 1; return arr.map(function (x) { return '<div class="bar-baris"><span class="bar-nama">' + esc(x.nama) + '</span><span class="batang"><i style="width:' + Math.round(x.jumlah / m * 100) + '%"></i></span><b>' + fmt(x.jumlah) + '</b></div>'; }).join(''); };
+    $('temaPola').innerHTML = bar(t.pola); $('temaLokasi').innerHTML = bar(t.lokasi);
+  }
+  // Beranda: pilih tema di kiri, rinciannya tampil di kanan
+  var temaPilih = 0;
+  function gambarRingkas() {
+    var t = TEMA, fmt = function (n) { return Number(n).toLocaleString('id-ID'); }, daftar = t.tema.slice(0, 7);
+    var maks = Math.max.apply(null, daftar.map(function (x) { return x.total; }).concat([1]));
+    $('temaRingkas').innerHTML = '<div class="tema-daftar">' + daftar.map(function (x, i) {
+      return '<button type="button" data-tema="' + i + '" aria-pressed="' + (i === temaPilih) + '"><span class="tema-nama">' + esc(x.nama) + '</span><b>' + fmt(x.total) + '</b><i style="width:' + Math.round(x.total / maks * 100) + '%"></i></button>';
+    }).join('') + '</div><div class="tema-rinci" id="temaRinci" aria-live="polite"></div>';
+    rinciTema();
+  }
+  function rinciTema() {
+    var t = TEMA, x = t.tema[temaPilih], m = Math.max.apply(null, x.perTahun.concat([1]));
+    $('temaRinci').innerHTML = '<h3>' + esc(x.nama) + '</h3><div class="tema-kolom"><div class="grafik" role="img" aria-label="Jumlah judul per tahun: ' + x.perTahun.map(function (n, i) { return t.tahun[i] + ' ada ' + n; }).join(', ') + '">' +
+      x.perTahun.map(function (n, i) { return '<div><b>' + n + '</b><i style="height:' + Math.max(2, Math.round(n / m * 130)) + 'px"></i><span>' + t.tahun[i] + '</span></div>'; }).join('') + '</div><div class="contoh"><h4>Contoh judul terbaru</h4>' +
+      (x.contoh.length ? '<ul>' + x.contoh.map(function (j) { return '<li>' + esc(j) + '</li>'; }).join('') + '</ul>' : '<p>Belum ada contoh judul terbaru.</p>') +
+      '</div></div><button type="button" class="btn btn-marun btn-kecil" onclick="buka(\'tema\')">Lihat infografis lengkap</button>';
+  }
+  $('temaRingkas').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tema]'); if (!b) return;
+    temaPilih = Number(b.dataset.tema);
+    this.querySelectorAll('[data-tema]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    rinciTema();
+  });
+  // Pencarian cepat di beranda
+  function cariJudul(k) { $('jKata').value = k; $('jTahun').value = 'Semua'; jelajah(); buka('jelajah'); }
+  ['hKunci', 'temaKata'].forEach(function (id) { $(id).addEventListener('click', function (e) { var b = e.target.closest('[data-kata]'); if (b) cariJudul(b.dataset.kata); }); });
+  var tHero = null, noHero = 0;
+  function tutupHero() { noHero++; clearTimeout(tHero); $('hHasil').hidden = true; }
+  $('hKata').addEventListener('input', function () {
+    var q = this.value.trim(), kotak = $('hHasil'); tutupHero();
+    if (q.length < 3) return;
+    tHero = setTimeout(function () {
+      var no = ++noHero; kotak.hidden = false; kotak.innerHTML = '<p>Mencari…</p>';
+      google.script.run.withSuccessHandler(function (l) {
+        if (no !== noHero) return;
+        kotak.innerHTML = l.length ? '<ul>' + l.slice(0, 4).map(function (x) { return '<li><span>' + esc(x.tahun) + '</span>' + esc(x.judul) + '</li>'; }).join('') + '</ul><button type="submit">' + (l.length > 4 ? 'Lihat ' + (l.length >= 60 ? '60 judul teratas' : 'semua ' + l.length + ' judul') : 'Buka di Jelajah Judul') + '</button>'
+          : '<p>Belum ada judul yang memuat semua kata itu. Coba kata yang lebih umum, atau masuk ke akunmu untuk mengecek judul lengkap.</p>';
+      }).withFailureHandler(function () { if (no === noHero) kotak.innerHTML = '<p>Pencarian gagal dimuat. Tekan tombol Cari judul untuk mencoba lagi.</p>'; }).apiJelajah(q, 'Semua');
+    }, 450);
+  });
+  $('cariHero').addEventListener('submit', function (e) { e.preventDefault(); var q = $('hKata').value.trim(); tutupHero(); cariJudul(q); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('#cariHero')) tutupHero(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tutupHero(); });
+  // Lambang latar mengikuti gerak penunjuk
+  if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    $('hero').addEventListener('pointermove', function (e) {
+      var r = this.getBoundingClientRect();
+      this.style.setProperty('--gx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); this.style.setProperty('--gy', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+  }
+  muatTema();
+
+  // Verifikasi dokumen
+  $('vKode').addEventListener('keydown', function (e) { if (e.key === 'Enter') verifikasi(); });
+  function verifikasi() {
+    var kode = $('vKode').value.trim();
+    if (!kode) { toast('Masukkan kode verifikasi.'); return; }
+    muat('Memeriksa keaslian dokumen…');
+    google.script.run.withSuccessHandler(function (v) {
+      selesai();
+      var el = $('vHasil'), h;
+      if (v.status === 'FORMAT') {
+        h = '<div class="vonis tolak"><div class="vonis-kepala"><div class="ikon">?</div><div><h3>Format Kode Salah</h3><div>Kode berbentuk IPOL-XXXX-XXXX (8 huruf/angka).</div></div></div></div>';
+      } else if (v.status === 'TIDAK DITEMUKAN') {
+        h = '<div class="vonis tolak"><div class="vonis-kepala"><div class="ikon">✕</div><div><h3>Dokumen Tidak Terdaftar</h3><div>Kode ' + esc(v.kode) + ' tidak pernah diterbitkan Prodi Ilmu Politik. Dokumen ini <b>tidak sah</b>.</div></div></div></div>';
+      } else {
+        var asli = v.status === 'BERLAKU';
+        var judulV = v.status === 'DATA BERUBAH' ? 'Data Tidak Konsisten' : (asli ? 'Dokumen Asli & Berlaku' : 'Dokumen Tidak Berlaku');
+        var ketV = v.status === 'DATA BERUBAH' ? 'Data di server tidak cocok dengan kode integritas. Hubungi prodi untuk pemeriksaan.'
+          : asli ? 'Dokumen diterbitkan oleh Prodi Ilmu Politik dan masih berlaku. Cocokkan rincian di bawah dengan dokumen fisik.'
+          : (v.keterangan || 'Dokumen ini sudah tidak berlaku.');
+        h = '<div class="vonis ' + (asli ? 'terima' : (v.status === 'DATA BERUBAH' ? 'tolak' : 'info')) + '"><div class="vonis-kepala"><div class="ikon">' + (asli ? '✓' : '!') + '</div><div><h3>' + judulV + '</h3><div>' + esc(ketV) + '</div></div></div>' +
+          '<div class="vonis-isi"><div class="cek-baris">' +
+          '<span>Kode Verifikasi</span><div class="mono">' + esc(v.kode) + '</div>' +
+          '<span>Nomor Dokumen</span><div class="mono">' + esc(v.nomor) + '</div>' +
+          '<span>Nama</span><div><b>' + esc(v.nama) + '</b></div>' +
+          '<span>NIM</span><div><b>' + esc(v.nim) + '</b></div>' +
+          '<span>Judul</span><div><b>' + esc(v.judul) + '</b></div>' +
+          '<span>Tanggal Diterima</span><div>' + esc(v.tanggal) + '</div>' +
+          '<span>Kode Integritas</span><div class="mono">' + esc(v.integritas) + '</div>' +
+          '<span>Diterbitkan</span><div>' + esc(v.diterbitkan) + '</div>' +
+          '<span>Petugas</span><div>' + esc(v.petugas) + '</div>' +
+          '</div></div></div>';
+      }
+      el.innerHTML = h;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).withFailureHandler(gagal).apiVerifikasi(kode);
+  }
+  if (KODE_AWAL) { $('vKode').value = KODE_AWAL; buka('verifikasi'); verifikasi(); }
+
+  // Jelajah
+  $('jKata').addEventListener('input', function () { clearTimeout(tJelajah); tJelajah = setTimeout(jelajah, 500); });
+  $('jTahun').addEventListener('change', jelajah);
+  function jelajah() {
+    $('jHasil').innerHTML = '<div class="bantu">Mencari…</div>';
+    google.script.run.withSuccessHandler(function (list) {
+      $('jHasil').innerHTML = list.length ? list.map(function (x) {
+        return '<div class="item"><small>' + esc(x.bulan) + ' ' + esc(x.tahun) + ' · ' + esc(x.prodi) + '</small><div>' + esc(x.judul) + '</div></div>';
+      }).join('') : '<div class="kartu">Tidak ada judul yang cocok.</div>';
+    }).withFailureHandler(gagal).apiJelajah($('jKata').value, $('jTahun').value);
+  }
+</script>
+</body>
+</html>
